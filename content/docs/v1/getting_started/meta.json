@@ -1,4 +1,5 @@
 {
   "title": "Getting Started",
-  "root": false
+  "root": false,
+  "pages": ["introduction", "installation", "quick_start", "live_demo"]
 }

@@ -1,4 +1,14 @@
 {
   "title": "Api Reference",
-  "root": false
+  "root": false,
+  "pages": [
+    "index",
+    "DCKit",
+    "DCDefinition",
+    "DCResult",
+    "DCContext",
+    "DCModule",
+    "DCAnalysisResult",
+    "project_settings"
+  ]
 }

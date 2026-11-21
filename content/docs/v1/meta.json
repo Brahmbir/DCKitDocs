@@ -2,5 +2,13 @@
   "title": "1.0.0",
   "description": "DCKit Documentation",
   "root": "version",
-  "pages": ["index", "wip_getting_started", "wip_guides", "api_reference"]
+  "pages": [
+    "index",
+    "getting_started",
+    "concepts",
+    "syntax",
+    "guides",
+    "api_reference",
+    "resources"
+  ]
 }
