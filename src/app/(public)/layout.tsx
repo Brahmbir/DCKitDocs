@@ -29,7 +29,7 @@ import type { Metadata } from "next";
 import { siteUrl } from "@/lib/shared";
 
 export const metadata: Metadata = {
-  // metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteUrl),
 
   title: {
     default: "DCKit — Godot Addons & In-game Console",

@@ -34,9 +34,11 @@ type Version = {
   url: `/${string}`;
 };
 
+export const basePath = "/DCKitDocs";
+
 export const latestVersion: Version = { label: "1.0.0", url: "/v1" };
 
-export const siteUrl = "https://brahmbir.github.io/DCkit";
+export const siteUrl = "https://brahmbir.github.io" + basePath;
 
 export const brahmbirUrl = "https://brahmbir.dev";
 
