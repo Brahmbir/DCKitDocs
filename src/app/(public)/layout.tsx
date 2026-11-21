@@ -2,10 +2,23 @@ import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { baseOptions } from "@/lib/layout.shared";
 
 export default function Layout({ children }: LayoutProps<"/">) {
+  const { links, ...options } = baseOptions();
+
   return (
     <HomeLayout
       className="bg-fd-background bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-position-[0_0] bg-size-[22px_22px]"
-      {...baseOptions()}
+      {...options}
+      links={links?.map((linkObj) => {
+        if (
+          "text" in linkObj &&
+          typeof linkObj.text === "string" &&
+          ["DOCS", "API REFERENCE"].includes(linkObj.text)
+        ) {
+          return { ...linkObj, on: "all" };
+        }
+
+        return linkObj;
+      })}
     >
       {children}
     </HomeLayout>
