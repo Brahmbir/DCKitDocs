@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Provider } from "@/components/util/provider";
 import "./global.css";
+import { basePath, siteUrl } from "@/lib/shared";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
+  title: "My Website",
+  icons: {
+    icon: basePath + "/logos/icon.svg",
+  },
+};
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
