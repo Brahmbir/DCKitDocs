@@ -3,6 +3,7 @@
   "description": "DCKit Documentation",
   "root": "version",
   "pages": [
+    "component_test",
     "index",
     "getting_started",
     "concepts",
