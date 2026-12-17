@@ -10,6 +10,9 @@ html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
+body {
+  font-family: var(--font-body);
+}
 
 @theme {
   --color-fd-background: #f8fafc;
@@ -38,6 +41,13 @@ html > body[data-scroll-locked] {
 
   --color-pillar-3: #d97706;
   --color-pillar-3-bg: rgba(217, 119, 6, 0.08);
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-headline: var(--font-space-grotesk), sans-serif;
+  --font-title: var(--font-jetbrains-mono), monospace;
+  --font-body: var(--font-jetbrains-mono), monospace;
+  --font-label: var(--font-jetbrains-mono), monospace;
+  --font-code: var(--font-jetbrains-mono), monospace;
 }
 
 .dark {

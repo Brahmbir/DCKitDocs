@@ -3,7 +3,7 @@ import { storeUrl } from "@/lib/shared";
 import { baseOptions } from "@/lib/layout.shared";
 import Link from "next/link";
 
-export default function FooterResources() {
+export default function Resources() {
   return (
     <div className="mt-4 pt-2 border-t border-fd-foreground/10 text-xs font-mono space-y-2">
       <div className="text-fd-foreground font-semibold">Resources</div>

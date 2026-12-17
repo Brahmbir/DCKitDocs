@@ -17,7 +17,7 @@ import {
   gitConfig,
   latestVersion,
 } from "@/lib/shared";
-import FooterResources from "@/components/docs/FooterResources";
+import Resources from "@/components/docs/Resources";
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const params = await props.params;
@@ -42,7 +42,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         includeSeparator: true,
       }}
       tableOfContent={{
-        footer: <FooterResources />,
+        footer: <Resources />,
       }}
     >
       <DocsTitle>{page.data.title}</DocsTitle>

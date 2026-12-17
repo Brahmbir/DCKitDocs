@@ -1,1 +1,1 @@
-# gd_addon_dckit_doc_site
+# dckit_doc_site
