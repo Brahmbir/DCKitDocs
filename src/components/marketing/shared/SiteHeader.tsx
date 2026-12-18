@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
-import { ChevronDown, Contrast } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useHomeLayout } from "fumadocs-ui/layouts/home";
 import { isLinkItemActive } from "fumadocs-ui/layouts/shared";
+import { ThemeToggle } from "@/components/ui/ThemeSwitch";
 import { cn } from "@/lib/cn";
 
 const focus =
@@ -15,37 +15,6 @@ const focus =
 type NavItem = ReturnType<typeof useHomeLayout>["navItems"][number];
 type IconItem = Extract<NavItem, { type: "icon" }>;
 
-function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
-  const dark = mounted && resolvedTheme === "dark";
-
-  return (
-    <div className={cn("relative shrink-0 pl-gutter-sm", className)}>
-      <div
-        aria-hidden="true"
-        className="masking-tape pointer-events-none absolute -top-2 left-1/2 h-3 w-10 -translate-x-1/2 -rotate-2 bg-light-tape/85 dark:bg-dark-tape/85"
-      />
-      <button
-        type="button"
-        onClick={() => setTheme(dark ? "light" : "dark")}
-        aria-label="Toggle light and dark print theme"
-        className={cn(
-          "torn-note inline-flex shrink-0 cursor-pointer items-center gap-gutter-xs whitespace-nowrap px-gutter-sm py-gutter-xs font-label text-label-sm uppercase shadow-md rotate-1 transition-transform duration-state-change hover:-translate-y-0.5",
-          "bg-light-inverse-surface text-light-inverse-on-surface dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface",
-          focus,
-        )}
-      >
-        <Contrast className="size-4 shrink-0" aria-hidden="true" />
-        <span className="min-w-[14ch]">
-          {dark ? "INVERTED PRINT" : "AGED PAPER"}
-        </span>
-      </button>
-    </div>
-  );
-}
 function IconLink({ item }: { item: IconItem }) {
   const external = "external" in item && item.external;
 
