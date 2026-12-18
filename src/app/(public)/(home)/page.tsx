@@ -1,33 +1,42 @@
-import Footer from "./_components/footer";
+import Footer from "../../../components/marketing/shared/footer";
 import FinalBanner from "./_components/final_banner";
 import IntergrationMatrix from "./_components/integration_matrix";
 import { HeroSection } from "./_components/hero_section";
 import { PillarCards } from "./_components/pillar_cards";
 
-import type { Metadata, ResolvingMetadata } from "next";
+import Section from "@/components/marketing/home/SectionContainer";
 
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export async function generateMetadata(
-  { params, searchParams }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
-  return {
-    description:
-      "Learn about our Godot addons, their purpose, features, and development. Discover tools and resources designed to enhance your Godot game development workflow.",
-  };
-}
-
 export default function HomePage() {
   return (
     <div className="flex flex-col justify-center text-center flex-1">
-      <HeroSection />
-      <PillarCards />
-      <IntergrationMatrix csharpCode={csharpCode} gdscriptCode={gdscriptCode} />
-      <FinalBanner />
+      <div className="relative bg-fd-background">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_55%_50%_at_25%_35%,#000_0%,transparent_100%),radial-gradient(ellipse_45%_60%_at_75%_60%,#000_0%,transparent_100%),radial-gradient(ellipse_35%_35%_at_55%_15%,#000_0%,transparent_100%)] mask-no-repeat"
+        />
+        <div className="relative">
+          <HeroSection />
+        </div>
+      </div>
+      <div className="grid gap-20 py-8 pb-24">
+        <Section>
+          <PillarCards />
+        </Section>
+        <Section>
+          <IntergrationMatrix
+            csharpCode={csharpCode}
+            gdscriptCode={gdscriptCode}
+          />
+        </Section>
+        <Section>
+          <FinalBanner />
+        </Section>
+      </div>
       <Footer />
     </div>
   );
