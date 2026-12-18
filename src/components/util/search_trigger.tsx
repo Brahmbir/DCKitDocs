@@ -52,7 +52,7 @@ export const SearchTriggerSM: FC<SearchTriggerProps> = ({
       }}
       className={cn(base, "flex size-8 items-center justify-center", className)}
     >
-      <Search className="size-40" aria-hidden="true" />
+      <Search className="size-4" aria-hidden="true" />
     </button>
   );
 };

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/shared";
+import SiteHeader from "@/components/marketing/shared/SiteHeader";
 import SiteFooter from "@/components/marketing/shared/SiteFooter";
 import {
   SearchTriggerSM,
@@ -14,6 +15,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <HomeLayout
       slots={{
+        header: SiteHeader,
         searchTrigger: { sm: SearchTriggerSM, full: SearchTriggerFull },
       }}
       {...options}
