@@ -8,7 +8,7 @@ export default function AboutPage() {
   return (
     <div
       className={
-        "bg-fd-background bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-position-[0_0] bg-size-[22px_22px] w-full h-full"
+        "bg-fd-background bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-position-[0_0] bg-size-[22px_22px] w-full grow"
       }
     >
       <main className={"mx-auto max-w-6xl px-4 sm:px-6 pt-24 pb-20 font-mono"}>

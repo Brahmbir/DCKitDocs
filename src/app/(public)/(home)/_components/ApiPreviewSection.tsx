@@ -1,19 +1,17 @@
-"use client";
-
 import { Heading } from "@/components/marketing/home/SectionContainer";
 import { Callout } from "@/components/ui/Callout";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 
-interface IntegrationMatrixProps {
+interface ApiPreviewSectionProps {
   gdscriptCode?: string;
   csharpCode?: string;
 }
 
-export default function IntegrationMatrix({
+export default function ApiPreviewSection({
   gdscriptCode = "",
   csharpCode = "",
-}: IntegrationMatrixProps) {
-  const filename = true ? "camera_rig.gd" : "CameraRig.cs";
+}: ApiPreviewSectionProps) {
+  const filename = true ? "" : "";
 
   return (
     <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start h-min">
@@ -38,15 +36,25 @@ export default function IntegrationMatrix({
         </Callout>
       </div>
 
-      <div className="lg:col-span-7 flex flex-col max-h-124 lg:max-h-96">
-        <CodeBlock
-          title={filename}
-          variants={[
-            { lang: "gdscript", label: "GDScript", code: gdscriptCode },
-            { lang: "csharp", label: "C# (.NET)", code: csharpCode },
-          ]}
-        />
-      </div>
+      <CodeBlock
+        className="lg:col-span-7"
+        size="md"
+        title="CameraRig"
+        variants={[
+          {
+            filename: "camera_rig.gd",
+            lang: "gdscript",
+            label: "GDScript",
+            code: gdscriptCode,
+          },
+          {
+            filename: "CameraRig.cs",
+            lang: "csharp",
+            label: "C# (.NET)",
+            code: csharpCode,
+          },
+        ]}
+      />
     </div>
   );
 }

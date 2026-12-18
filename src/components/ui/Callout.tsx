@@ -59,13 +59,13 @@ export function Callout({
     <div
       role={type === "error" || type === "warning" ? "alert" : "note"}
       className={cn(
-        "my-6 flex p-2 items-start gap-2 rounded-md antialiased",
+        "my-6 flex p-4 text-left gap-3 rounded-md antialiased",
         box,
       )}
     >
       <span
         className={cn(
-          "mt-0.5 size-5 shrink-0 justify-center text-base leading-none flex items-start",
+          "mt-0.5 shrink-0 justify-center text-base leading-none",
           icon,
         )}
         aria-hidden="true"
@@ -73,19 +73,24 @@ export function Callout({
         {emoji ?? <Icon className="size-5" />}
       </span>
 
-      <div className="min-w-0 flex-1 flex flex-col gap-1">
+      <div
+        className={cn(
+          "min-w-0 flex-1 flex flex-col",
+          "[&_h1]:font-headline [&_h2]:font-headline",
+          "[&_h1]:text-xl [&_h2]:text-lg",
+          "[&_h1]:leading-7 [&_h2]:leading-6",
+          "[&_h1]:font-bold [&_h2]:font-semibold",
+          "[&_h1]:text-current [&_h2]:text-current",
+        )}
+      >
         {title && (
-          <span className="font-title text-lg text-left leading-6 font-semibold text-current">
-            {title}
-          </span>
+          <h1 className="my-0! pb-1.5 font-semibold text-current">{title}</h1>
         )}
         <div
           className={cn(
-            "font-body leading-5.75 text-pretty text-current text-left",
+            "font-body leading-5.75 text-pretty text-current",
             "*:first:mt-0 *:last:mb-0",
-            "[&_h1]:font-headline [&_h1]:text-xl [&_h1]:leading-7 [&_h1]:font-bold [&_h1]:text-current",
-            "[&_h2]:font-headline [&_h2]:text-lg [&_h2]:leading-6 [&_h2]:font-semibold [&_h2]:text-current",
-            "[&_p]:text-current [&_li]:text-current [&_strong]:text-current",
+            "[&_code]:text-current  [&_p]:text-current [&_li]:text-current [&_strong]:text-current",
             "[&_a]:text-current [&_a]:underline [&_a]:underline-offset-2",
           )}
         >

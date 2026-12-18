@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export interface IHeroSectionProps {}
 
-export function HeroSection(props: IHeroSectionProps) {
+export default function HeroSection(props: IHeroSectionProps) {
   const { githubUrl } = baseOptions();
   return (
     <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 flex flex-col items-center text-center">

@@ -1,7 +1,7 @@
 import Footer from "../../../components/marketing/shared/footer";
-import FinalBanner from "./_components/final_banner";
-import IntergrationMatrix from "./_components/integration_matrix";
-import { HeroSection } from "./_components/hero_section";
+import FinalBanner from "./_components/FinalBanner";
+import ApiPreviewSection from "./_components/ApiPreviewSection";
+import HeroSection from "./_components/HeroSection";
 import { PillarCards } from "./_components/pillar_cards";
 
 import Section from "@/components/marketing/home/SectionContainer";
@@ -28,7 +28,7 @@ export default function HomePage() {
           <PillarCards />
         </Section>
         <Section>
-          <IntergrationMatrix
+          <ApiPreviewSection
             csharpCode={csharpCode}
             gdscriptCode={gdscriptCode}
           />

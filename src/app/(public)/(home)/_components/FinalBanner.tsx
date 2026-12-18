@@ -2,9 +2,7 @@ import { Download, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { latestVersion, storeUrl } from "@/lib/shared";
 
-type Props = {};
-
-export default function FinalBanner({}: Props) {
+export default function FinalBanner() {
   const storeLink = storeUrl ?? "/";
 
   return (
