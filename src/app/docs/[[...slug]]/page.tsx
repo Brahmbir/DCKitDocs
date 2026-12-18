@@ -6,7 +6,7 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from "fumadocs-ui/layouts/docs/page";
+} from "@/layouts/docs/page";
 import { notFound, redirect } from "next/navigation";
 import { getMDXComponents } from "@/components/util/mdx";
 import type { Metadata } from "next";
