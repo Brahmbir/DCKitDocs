@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+import { siteUrl } from "@/lib/shared";
+import SiteFooter from "@/components/marketing/shared/SiteFooter";
+import {
+  SearchTriggerSM,
+  SearchTriggerFull,
+} from "@/components/util/search_trigger";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { baseOptions } from "@/lib/layout.shared";
 
@@ -6,6 +13,9 @@ export default function Layout({ children }: LayoutProps<"/">) {
 
   return (
     <HomeLayout
+      slots={{
+        searchTrigger: { sm: SearchTriggerSM, full: SearchTriggerFull },
+      }}
       {...options}
       links={links?.map((linkObj) => {
         if (
@@ -24,10 +34,6 @@ export default function Layout({ children }: LayoutProps<"/">) {
     </HomeLayout>
   );
 }
-
-import type { Metadata } from "next";
-import { siteUrl } from "@/lib/shared";
-import SiteFooter from "@/components/marketing/shared/SiteFooter";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

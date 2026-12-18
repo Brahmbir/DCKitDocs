@@ -10,13 +10,14 @@ export default function HomePage() {
 
       <div className="max-w-6xl mx-auto grid gap-20 py-8 pt-18 pb-24">
         {/* Todo: update the data when addon is stable */}
-        <PillarCards />
+        <PillarCards className="mx-4" />
         <ApiPreviewSection
+          className="mx-4"
           csharpCode={csharpCode}
           gdscriptCode={gdscriptCode}
         />
 
-        <FinalBanner />
+        <FinalBanner className="mx-4" />
       </div>
     </div>
   );

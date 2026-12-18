@@ -63,9 +63,17 @@ const PILLARS: Pillar[] = [
 
 const ruled = "border-light-outline-variant dark:border-dark-outline-variant";
 
-export function PillarCards() {
+export interface PillarCardsProps {
+  className?: string;
+}
+export function PillarCards({ className }: PillarCardsProps) {
   return (
-    <section className="flex flex-col gap-gutter-lg text-left border-t-2 border-light-on-surface dark:border-dark-outline-variant pt-gutter-xl">
+    <section
+      className={cn(
+        className,
+        "flex flex-col gap-gutter-lg text-left border-t-2 border-light-on-surface dark:border-dark-outline-variant pt-gutter-xl",
+      )}
+    >
       <div className="flex items-center justify-between gap-gutter-md">
         <span className="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">
           CORE ARCHITECTURE // THREE PILLARS
