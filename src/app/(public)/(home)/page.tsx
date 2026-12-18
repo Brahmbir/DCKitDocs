@@ -1,32 +1,18 @@
 import Footer from "../../../components/marketing/shared/footer";
 import FinalBanner from "./_components/FinalBanner";
-import ApiPreviewSection from "./_components/ApiPreviewSection";
-import HeroSection from "./_components/HeroSection";
-import { PillarCards } from "./_components/pillar_cards";
 
 import Section from "@/components/marketing/home/SectionContainer";
-
-type Props = {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-};
+import { Hero } from "@/components/marketing/home/Hero";
+import { PillarCards } from "@/components/marketing/home/PillarCards";
+import { ApiPreviewSection } from "@/components/marketing/home/ApiPreviewSection";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col justify-center text-center flex-1">
-      <div className="relative bg-fd-background">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_55%_50%_at_25%_35%,#000_0%,transparent_100%),radial-gradient(ellipse_45%_60%_at_75%_60%,#000_0%,transparent_100%),radial-gradient(ellipse_35%_35%_at_55%_15%,#000_0%,transparent_100%)] mask-no-repeat"
-        />
-        <div className="relative">
-          <HeroSection />
-        </div>
-      </div>
-      <div className="grid gap-20 py-8 pb-24">
-        <Section>
-          <PillarCards />
-        </Section>
+    <div className="flex flex-col justify-center flex-1">
+      <Hero className="max-w-6xl mx-auto pt-24 px-4" />
+
+      <div className="max-w-6xl mx-auto grid gap-20 py-8 pt-18 pb-24">
+        <PillarCards />
         <Section>
           <ApiPreviewSection
             csharpCode={csharpCode}
