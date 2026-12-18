@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Oswald, IBM_Plex_Sans, Red_Hat_Mono } from "next/font/google";
 import { Provider } from "@/components/util/provider";
 import "./global.css";
 import { basePath, siteUrl } from "@/lib/shared";
@@ -28,17 +28,24 @@ export const metadata: Metadata = {
   },
 };
 
-const spaceGrotesk = Space_Grotesk({
+const oswald = Oswald({
   subsets: ["latin"],
   weight: ["600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-oswald",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "600"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+
+const redHatMono = Red_Hat_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-red-hat-mono",
   display: "swap",
 });
 
@@ -46,10 +53,10 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${oswald.variable} ${ibmPlexSans.variable} ${redHatMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex flex-col min-h-screen">
+      <body className="flex flex-col min-h-screen bg-fd-background text-fd-foreground paper-canvas font-body antialiased transition-colors duration-state-change">
         <Provider>{children}</Provider>
       </body>
     </html>
