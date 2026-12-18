@@ -1,146 +1,135 @@
+import type { Metadata } from "next";
+import AuthorLink from "@/components/brand/AuthorLink";
+import { TapedSurface } from "@/components/marketing/shared/TornPaper";
+import { TornButton } from "@/components/ui/TornButton";
 import { baseOptions } from "@/lib/layout.shared";
 import { latestVersion } from "@/lib/shared";
-import { ExternalLink, Code2, Heart, Shield, BookOpen } from "lucide-react";
 
-import AuthorLink from "@/components/brand/AuthorLink";
+export const metadata: Metadata = {
+  title: "About — DCKit",
+  description:
+    "Architecture and design philosophy behind DCKit, the in-game developer console add-on for Godot 4.",
+};
 
-import Link from "next/link";
+const COLUMNS = [
+  {
+    eyebrow: "01 // WHY DCKIT EXISTS",
+    heading: "Zero-friction debugging",
+    body: "Drops into your project as a self-contained add-on. Command pipeline, syntax-highlighted input, autocompletion, reactive variable binding, and batch scripting work out of the box.",
+  },
+  {
+    eyebrow: "02 // DUAL LANGUAGE",
+    heading: "GDScript & C# parity",
+    body: "Whether your project is pure GDScript or Godot .NET, DCKit provides strongly typed callback bindings, natural lambda delegates, and seamless cross-language variable sharing.",
+  },
+  {
+    eyebrow: "03 // OPEN SOURCE",
+    heading: "MIT & community driven",
+    body: "Feedback, issues, feature requests, and pull requests are welcome on the official GitHub repository.",
+  },
+];
+
+const SPECS = [
+  { label: "ENGINE VERSION", value: "Godot 4.5+" },
+  {
+    label: "RELEASE STAGE",
+    value: latestVersion.label.toUpperCase(),
+    accent: true,
+  },
+  { label: "LANGUAGES", value: "GDScript & C#" },
+  { label: "LICENSE", value: "MIT License" },
+];
+
+const rule = "border-light-on-surface dark:border-dark-outline-variant";
+const eyebrow =
+  "font-label text-label-sm uppercase text-light-primary dark:text-dark-primary";
+const muted = "text-light-on-surface-variant dark:text-dark-on-surface-variant";
 
 export default function AboutPage() {
+  const githubUrl = baseOptions().githubUrl ?? "/";
+
   return (
-    <div
-      className={
-        "bg-fd-background bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-position-[0_0] bg-size-[22px_22px] w-full grow"
-      }
-    >
-      <main className={"mx-auto max-w-6xl px-4 sm:px-6 pt-24 pb-20 font-mono"}>
-        {/* Header Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fd-muted border border-fd-border text-xs text-fd-primary mb-6">
-          <span className="w-2 h-2 rounded-full bg-fd-primary" />
-          <span>// PROJECT OVERVIEW</span>
-        </div>
-
-        {/* Title */}
-        <h1 className="font-display font-bold text-3xl sm:text-5xl text-fd-foreground tracking-tight mb-6">
-          About DCKit
+    <main className="flex-1 w-full max-w-5xl mx-auto px-gutter-md sm:px-gutter-xl pt-24 pb-section flex flex-col gap-section text-left">
+      <section
+        className={`flex flex-col gap-gutter-md border-b-2 pb-gutter-xl ${rule}`}
+      >
+        <span className={eyebrow}>PROJECT OVERVIEW // ARCHITECTURE</span>
+        <h1 className="font-display text-display-md-mobile sm:text-display-md uppercase text-balance text-light-on-surface dark:text-dark-on-surface">
+          Built for Godot projects that ship.
         </h1>
-
-        {/* Lead Paragraph */}
-        <p className="text-sm sm:text-base text-fd-muted-foreground leading-relaxed mb-12">
-          DCKit is an extensible, full-featured in-game developer console built
-          from the ground up for Godot 4. Developed and maintained by{" "}
-          <AuthorLink variant="link" />, it provides developers with a complete
-          command pipeline, syntax-highlighted input, autocompletion, reactive
-          variable binding, and automated batch scripting directly inside
-          running game sessions.
+        <p
+          className={`font-body text-body-lg max-w-prose text-pretty ${muted}`}
+        >
+          DCKit is an extensible, full-featured in-game developer console for
+          Godot 4, developed and maintained by <AuthorLink variant="link" />. It
+          stays out of your way during development and disappears cleanly in
+          release builds.
         </p>
+      </section>
 
-        {/* Philosophy & Architecture */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {/* GDScript & C# */}
-          <div className="p-6 rounded-lg bg-fd-card border border-fd-border">
-            <div className="flex items-center gap-2.5 text-pillar-2 font-bold text-sm mb-3">
-              <Code2 className="w-4 h-4" />
-              <span>GDScript & C# First-Class Parity</span>
-            </div>
-
-            <p className="text-xs text-fd-muted-foreground leading-relaxed">
-              Whether your project is pure GDScript or uses Godot .NET / C#,
-              DCKit provides strongly typed callback bindings, natural lambda
-              delegates, and seamless cross-language variable sharing.
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        {COLUMNS.map((c) => (
+          <article
+            key={c.eyebrow}
+            className={`flex flex-col gap-gutter-sm border-t-2 pt-gutter-lg ${rule}`}
+          >
+            <span className={eyebrow}>{c.eyebrow}</span>
+            <h2 className="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface">
+              {c.heading}
+            </h2>
+            <p className={`font-body text-body-md text-pretty ${muted}`}>
+              {c.body}
             </p>
-          </div>
+          </article>
+        ))}
+      </section>
 
-          {/* Open Source */}
-          <div className="p-6 rounded-lg bg-fd-card border border-fd-border">
-            <div className="flex items-center gap-2.5 text-pillar-1 font-bold text-sm mb-3">
-              <Shield className="w-4 h-4" />
-              <span>Open Source & Community Driven</span>
+      <section aria-label="Engine specifications">
+        <dl
+          className={`grid grid-cols-2 sm:grid-cols-4 gap-gutter-lg border-y-2 py-gutter-lg ${rule}`}
+        >
+          {SPECS.map((s) => (
+            <div key={s.label} className="flex flex-col gap-gutter-xs">
+              <dt className={`font-label text-label-sm ${muted}`}>{s.label}</dt>
+              <dd
+                className={`font-label text-label-lg ${
+                  s.accent
+                    ? "text-light-primary dark:text-dark-primary"
+                    : "text-light-on-surface dark:text-dark-on-surface"
+                }`}
+              >
+                {s.value}
+              </dd>
             </div>
+          ))}
+        </dl>
+      </section>
 
-            <p className="text-xs text-fd-muted-foreground leading-relaxed">
-              DCKit is completely open-source under the MIT license. Feedback,
-              issues, feature requests, and pull requests are welcomed on the
-              official GitHub repository.
-            </p>
-          </div>
-        </div>
-
-        {/* Technical Specifications */}
-        <div className="rounded-lg bg-fd-card border border-fd-border p-6 mb-12">
-          <h2 className="font-display font-bold text-xl text-fd-foreground mb-4">
-            Engine Specifications
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-            <div>
-              <div className="text-fd-muted-foreground">ENGINE VERSION</div>
-              <div className="text-fd-foreground font-semibold mt-1">
-                Godot 4.5+
-              </div>
-            </div>
-
-            <div>
-              <div className="text-fd-muted-foreground">RELEASE STAGE</div>
-              <div className="text-pillar-1 font-semibold mt-1">
-                {latestVersion.label.toUpperCase()}
-              </div>
-            </div>
-
-            <div>
-              <div className="text-fd-muted-foreground">LANGUAGES</div>
-              <div className="text-fd-foreground font-semibold mt-1">
-                GDScript & C#
-              </div>
-            </div>
-
-            <div>
-              <div className="text-fd-muted-foreground">LICENSE</div>
-              <div className="text-fd-foreground font-semibold mt-1">
-                MIT License
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Author & Links */}
-        <div className="p-6 rounded-lg bg-fd-muted border border-fd-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div>
-            <div className="text-fd-foreground font-bold text-sm flex items-center gap-2">
-              <span>
-                Created by <AuthorLink />
-              </span>
-              <Heart className="w-3.5 h-3.5 text-red-500 fill-current" />
-            </div>
-
-            <p className="text-xs text-fd-muted-foreground mt-1">
+      <TapedSurface
+        className="-rotate-1 max-w-2xl"
+        tapeClassName="-top-3 left-10 w-24 h-5 -rotate-2 shadow-sm"
+      >
+        <article className="torn-card flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg p-gutter-xl shadow-lg border bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant">
+          <div className="flex flex-col gap-gutter-xs">
+            <span className={eyebrow}>CREATED BY</span>
+            <h3 className="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              <AuthorLink />
+            </h3>
+            <p className={`font-body text-body-md ${muted}`}>
               Building game development and runtime diagnostic tooling for Godot
               4.
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href={baseOptions().githubUrl ?? "/"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded text-xs font-mono font-bold bg-fd-primary hover:brightness-110 text-fd-primary-foreground transition-all inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>GITHUB REPOSITORY</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </Link>
-
-            <Link
-              href={"/docs" + latestVersion.url}
-              target="_blank"
-              className="px-4 py-2 rounded text-xs font-mono font-bold bg-fd-card hover:bg-fd-accent text-fd-foreground border border-fd-border transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-fd-primary" />
-              <span>EXPLORE DOCS</span>
-            </Link>
+          <div className="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <TornButton href={githubUrl} variant="inverse">
+              GITHUB →
+            </TornButton>
+            <TornButton href={"/docs" + latestVersion.url} variant="primary">
+              DOCS
+            </TornButton>
           </div>
-        </div>
-      </main>
-    </div>
+        </article>
+      </TapedSurface>
+    </main>
   );
 }
