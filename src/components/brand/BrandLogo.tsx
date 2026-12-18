@@ -1,4 +1,4 @@
-import Image from "@/components/image";
+import Image from "@/components/util/image";
 import { cn } from "@/lib/cn";
 
 export interface BrandLogoProps {
