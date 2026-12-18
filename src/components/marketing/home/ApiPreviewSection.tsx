@@ -47,7 +47,7 @@ export function ApiPreviewSection({
 
         <TapedSurface
           className="rotate-1"
-          tapeClassName="-top-3 left-6 w-20 h-4 -rotate-2"
+          tapeClassName="-top-3 left-6 w-20 h-6 -rotate-2"
         >
           <div
             role="note"

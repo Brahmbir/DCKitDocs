@@ -1,11 +1,11 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { appName, gitConfig, latestVersion } from "./shared";
-import { Logo } from "@/components/Logo";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      title: <Logo name={appName} />,
+      title: <BrandLogo name={appName} />,
     },
     links: [
       {

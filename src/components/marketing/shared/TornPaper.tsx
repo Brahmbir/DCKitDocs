@@ -16,7 +16,7 @@ export function MaskingTape({ className }: { className?: string }) {
 export function TapedSurface({
   children,
   className,
-  tapeClassName = "-top-3 left-8 w-20 h-4 -rotate-2",
+  tapeClassName = "-top-3 left-8 w-20 h-6 -rotate-2",
 }: {
   children: ReactNode;
   className?: string;

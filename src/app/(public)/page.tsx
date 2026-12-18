@@ -1,10 +1,7 @@
-import Footer from "../../../components/marketing/shared/footer";
-import FinalBanner from "./_components/FinalBanner";
-
-import Section from "@/components/marketing/home/SectionContainer";
 import { Hero } from "@/components/marketing/home/Hero";
 import { PillarCards } from "@/components/marketing/home/PillarCards";
 import { ApiPreviewSection } from "@/components/marketing/home/ApiPreviewSection";
+import { FinalBanner } from "@/components/marketing/home/FinalBanner";
 
 export default function HomePage() {
   return (
@@ -12,18 +9,15 @@ export default function HomePage() {
       <Hero className="max-w-6xl mx-auto pt-24 px-4" />
 
       <div className="max-w-6xl mx-auto grid gap-20 py-8 pt-18 pb-24">
+        {/* Todo: update the data when addon is stable */}
         <PillarCards />
-        <Section>
-          <ApiPreviewSection
-            csharpCode={csharpCode}
-            gdscriptCode={gdscriptCode}
-          />
-        </Section>
-        <Section>
-          <FinalBanner />
-        </Section>
+        <ApiPreviewSection
+          csharpCode={csharpCode}
+          gdscriptCode={gdscriptCode}
+        />
+
+        <FinalBanner />
       </div>
-      <Footer />
     </div>
   );
 }

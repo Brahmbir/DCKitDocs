@@ -1,0 +1,44 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { brahmbirUrl } from "@/lib/shared";
+import { cn } from "@/lib/cn";
+
+const base =
+  "group inline-flex items-center gap-0.5 rounded-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-primary/50";
+
+const variants = {
+  flat: "hover:text-fd-primary",
+  link: "underline decoration-fd-primary/40 underline-offset-4 hover:text-fd-primary hover:decoration-fd-primary",
+};
+
+export interface AuthorLinkProps {
+  variant?: keyof typeof variants;
+  name?: string;
+  href?: string;
+  className?: string;
+}
+
+export default function AuthorLink({
+  variant = "flat",
+  name = "Brahmbir",
+  href = brahmbirUrl,
+  className,
+}: AuthorLinkProps) {
+  return (
+    <Link
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Visit ${name}'s website (opens in a new tab)`}
+      className={cn(base, variants[variant], className)}
+    >
+      <span>{name}</span>
+      {variant === "link" && (
+        <ArrowUpRight
+          aria-hidden="true"
+          className="size-3.5 text-fd-muted-foreground transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fd-primary"
+        />
+      )}
+    </Link>
+  );
+}

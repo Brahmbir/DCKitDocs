@@ -7,6 +7,8 @@ const variants = {
     "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary",
   inverse:
     "bg-light-inverse-surface text-light-inverse-on-surface dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface",
+  surface:
+    "bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface-container-low dark:text-dark-on-surface",
 };
 
 export function TornButton({

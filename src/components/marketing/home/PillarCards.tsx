@@ -26,7 +26,7 @@ const PILLARS: Pillar[] = [
     metaLeft: "REACTIVE SYNC",
     metaRight: "· HISTORY RECALL",
     rotation: "-rotate-1",
-    tape: "-top-3 left-8 w-20 h-4 -rotate-2",
+    tape: "-top-3 left-8 w-20 h-6 -rotate-2",
     surface: low,
   },
   {
@@ -41,7 +41,7 @@ const PILLARS: Pillar[] = [
     metaLeft: "SCRIPT CHAINS",
     metaRight: "· AUTOMATION MACROS",
     rotation: "rotate-1",
-    tape: "-top-3 right-10 w-20 h-4 rotate-2",
+    tape: "-top-3 right-10 w-20 h-5 rotate-2",
     surface: lowest,
   },
   {
@@ -56,7 +56,7 @@ const PILLARS: Pillar[] = [
     metaLeft: "ZERO FRICTION",
     metaRight: "· FAILSAFE PARSING",
     rotation: "-rotate-1",
-    tape: "-top-3 left-1/2 -translate-x-1/2 w-20 h-4 rotate-1",
+    tape: "-top-3 left-1/2 -translate-x-1/2 w-20 h-6 rotate-1",
     surface: low,
   },
 ];

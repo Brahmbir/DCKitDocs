@@ -1,7 +1,9 @@
-import MeTag from "@/components/MeTag";
 import { baseOptions } from "@/lib/layout.shared";
 import { latestVersion } from "@/lib/shared";
 import { ExternalLink, Code2, Heart, Shield, BookOpen } from "lucide-react";
+
+import AuthorLink from "@/components/brand/AuthorLink";
+
 import Link from "next/link";
 
 export default function AboutPage() {
@@ -27,7 +29,7 @@ export default function AboutPage() {
         <p className="text-sm sm:text-base text-fd-muted-foreground leading-relaxed mb-12">
           DCKit is an extensible, full-featured in-game developer console built
           from the ground up for Godot 4. Developed and maintained by{" "}
-          <MeTag variant="link" />, it provides developers with a complete
+          <AuthorLink variant="link" />, it provides developers with a complete
           command pipeline, syntax-highlighted input, autocompletion, reactive
           variable binding, and automated batch scripting directly inside
           running game sessions.
@@ -106,7 +108,7 @@ export default function AboutPage() {
           <div>
             <div className="text-fd-foreground font-bold text-sm flex items-center gap-2">
               <span>
-                Created by <MeTag />
+                Created by <AuthorLink />
               </span>
               <Heart className="w-3.5 h-3.5 text-red-500 fill-current" />
             </div>

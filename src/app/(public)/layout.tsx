@@ -20,12 +20,14 @@ export default function Layout({ children }: LayoutProps<"/">) {
       })}
     >
       {children}
+      <SiteFooter />
     </HomeLayout>
   );
 }
 
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/shared";
+import SiteFooter from "@/components/marketing/shared/SiteFooter";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
