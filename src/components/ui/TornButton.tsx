@@ -11,22 +11,34 @@ const variants = {
     "bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface-container-low dark:text-dark-on-surface",
 };
 
+type Props = {
+  variant?: keyof typeof variants;
+  className?: string;
+  children: ReactNode;
+} & (
+  | { href: string; onClick?: never }
+  | { href?: undefined; onClick: () => void }
+);
+
 export function TornButton({
   href,
   variant = "primary",
   className,
   children,
-}: {
-  href: string;
-  variant?: keyof typeof variants;
-  className?: string;
-  children: ReactNode;
-}) {
+  ...props
+}: Props) {
   const cls = cn(
     "torn-btn inline-flex items-center justify-center px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-wider shadow-md whitespace-nowrap transition-transform duration-state-change ease-state-change hover:-translate-y-0.5",
     variants[variant],
     className,
   );
+
+  if (!href)
+    return (
+      <button type="button" onClick={props.onClick} className={cls}>
+        {children}
+      </button>
+    );
   const external = /^https?:\/\//.test(href);
   return external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>

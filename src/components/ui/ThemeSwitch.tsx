@@ -3,7 +3,7 @@
 import { useTheme } from "next-themes";
 import { Contrast } from "lucide-react";
 import { useEffect, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -11,7 +11,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   useEffect(() => setMounted(true), []);
 
   const dark = mounted && resolvedTheme === "dark";
-
+  const focus = "focus-visible:outline-2";
   return (
     <div className={cn("relative shrink-0 pl-gutter-sm", className)}>
       <div

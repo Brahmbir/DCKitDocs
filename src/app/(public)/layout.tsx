@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/shared";
-import SiteHeader from "@/components/marketing/shared/SiteHeader";
 import SiteFooter from "@/components/marketing/shared/SiteFooter";
 import {
   SearchTriggerSM,
@@ -8,6 +7,7 @@ import {
 } from "@/components/util/search_trigger";
 import { HomeLayout } from "@/layouts/home";
 import { baseOptions } from "@/lib/layout.shared";
+import { ThemeToggle } from "@/components/ui/ThemeSwitch";
 
 export default function Layout({ children }: LayoutProps<"/">) {
   const { links, ...options } = baseOptions();
@@ -15,7 +15,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <HomeLayout
       slots={{
-        // header: SiteHeader,
+        themeSwitch: ThemeToggle,
         searchTrigger: { sm: SearchTriggerSM, full: SearchTriggerFull },
       }}
       {...options}

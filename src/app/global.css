@@ -51,6 +51,8 @@ code {
 }
 
 @theme inline {
+  --fd-layout-width: var(--container-7xl);
+
   /* Border Radius */
   --radius-none: 0px;
   --radius-sm: 2px;
