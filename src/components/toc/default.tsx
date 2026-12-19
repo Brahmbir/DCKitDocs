@@ -1,19 +1,24 @@
-'use client';
-import * as Primitive from 'fumadocs-core/toc';
-import { type ComponentProps, useCallback, useMemo } from 'react';
-import { cn } from '../../lib/cn';
-import { useTOCItems } from './index';
-import { useTranslations } from '@fuma-translate/react';
+"use client";
+import * as Primitive from "fumadocs-core/toc";
+import { type ComponentProps, useCallback, useMemo } from "react";
+import { cn } from "../../lib/cn";
+import { useTOCItems } from "./index";
+import { useTranslations } from "@fuma-translate/react";
 
-export interface TOCItemsProps extends ComponentProps<'div'> {
+export interface TOCItemsProps extends ComponentProps<"div"> {
   thumbBox?: boolean;
 }
 
-export function TOCItems({ className, thumbBox = true, children, ...props }: TOCItemsProps) {
+export function TOCItems({
+  className,
+  thumbBox = true,
+  children,
+  ...props
+}: TOCItemsProps) {
   const items = useTOCItems();
 
   return (
-    <div className={cn('relative flex flex-col', className)} {...props}>
+    <div className={cn("relative flex flex-col", className)} {...props}>
       {items.length > 0 && <ThumbTrack items={items} thumbBox={thumbBox} />}
       {children}
     </div>
@@ -21,11 +26,11 @@ export function TOCItems({ className, thumbBox = true, children, ...props }: TOC
 }
 
 export function TOCEmpty() {
-  const t = useTranslations({ note: 'table of contents' });
+  const t = useTranslations({ note: "table of contents" });
 
   return (
     <div className="rounded-lg border bg-fd-card p-3 text-xs text-fd-muted-foreground">
-      {t('No Headings')}
+      {t("No Headings")}
     </div>
   );
 }
@@ -38,16 +43,25 @@ interface ItemPosition {
   offset: number;
 }
 
-function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumbBox: boolean }) {
+function ThumbTrack({
+  items,
+  thumbBox,
+}: {
+  items: Primitive.TOCItemType[];
+  thumbBox: boolean;
+}) {
   const toc = Primitive.useTOC();
   const ref = useCallback(
     (track: HTMLDivElement) => {
       const container = track.parentElement!;
-      const svg = track.querySelector('svg')!;
-      const path = svg.querySelector('path')!;
-      const steps = svg.getElementsByTagName('g');
-      const thumb = thumbBox ? track.querySelector('div') : null;
-      const segment = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const svg = track.querySelector("svg")!;
+      const path = svg.querySelector("path")!;
+      const steps = svg.getElementsByTagName("g");
+      const thumb = thumbBox ? track.querySelector("div") : null;
+      const segment = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
       const positions = new Map<string, ItemPosition>();
       let previous: { start: number; end: number; isUp: boolean } | undefined;
 
@@ -60,8 +74,8 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
           end = i;
         }
         if (start === -1) {
-          svg.style.clipPath = '';
-          if (thumb) thumb.style.opacity = '0';
+          svg.style.clipPath = "";
+          if (thumb) thumb.style.opacity = "0";
           return;
         }
 
@@ -74,20 +88,23 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
           previous !== undefined &&
           (previous.start > start ||
             previous.end > end ||
-            (previous.start === start && previous.end === end && previous.isUp));
+            (previous.start === start &&
+              previous.end === end &&
+              previous.isUp));
         previous = { start, end, isUp };
         thumb.style.offsetDistance = `${isUp ? first.offset : last.offset + last.bottom - last.top}px`;
-        thumb.style.opacity = infos[isUp ? start : end]!.original._step === undefined ? '1' : '0';
+        thumb.style.opacity =
+          infos[isUp ? start : end]!.original._step === undefined ? "1" : "0";
       };
 
       // called after layout and before paint, so the track never lags behind the items
       const observer = new ResizeObserver(() => {
         if (container.clientHeight === 0) return;
         const anchors = new Map<string | null, HTMLElement>();
-        for (const anchor of container.getElementsByTagName('a'))
-          anchors.set(anchor.getAttribute('href'), anchor);
+        for (const anchor of container.getElementsByTagName("a"))
+          anchors.set(anchor.getAttribute("href"), anchor);
 
-        let d = '';
+        let d = "";
         let width = 0;
         let height = 0;
         let length = 0;
@@ -101,13 +118,16 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
           const styles = getComputedStyle(anchor);
           const x = getLineOffset(item.depth) + 0.5;
           const top = anchor.offsetTop + parseFloat(styles.paddingTop);
-          const bottom = anchor.offsetTop + anchor.clientHeight - parseFloat(styles.paddingBottom);
+          const bottom =
+            anchor.offsetTop +
+            anchor.clientHeight -
+            parseFloat(styles.paddingBottom);
 
           if (last) {
             const curve = `C ${last.x} ${top - 4} ${x} ${last.bottom + 4} ${x} ${top}`;
             d += ` ${curve} L${x} ${bottom}`;
             if (thumb) {
-              segment.setAttribute('d', `M${last.x} ${last.bottom} ${curve}`);
+              segment.setAttribute("d", `M${last.x} ${last.bottom} ${curve}`);
               length += segment.getTotalLength();
             }
           } else {
@@ -129,11 +149,11 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
           const g = steps[step++];
           if (position && g)
             g.setAttribute(
-              'transform',
+              "transform",
               `translate(${position.x}, ${(position.top + position.bottom) / 2})`,
             );
         }
-        path.setAttribute('d', d);
+        path.setAttribute("d", d);
         track.style.width = `${width}px`;
         track.style.height = `${height}px`;
         if (thumb) thumb.style.offsetPath = `path("${d}")`;
@@ -151,7 +171,10 @@ function ThumbTrack({ items, thumbBox }: { items: Primitive.TOCItemType[]; thumb
   );
 
   return (
-    <div ref={ref} className="absolute top-0 inset-s-0 origin-center rtl:-scale-x-100">
+    <div
+      ref={ref}
+      className="absolute top-0 inset-s-0 origin-center rtl:-scale-x-100"
+    >
       <svg
         aria-hidden
         className="absolute size-full [clip-path:polygon(0_0,100%_0,100%_0,0_0)] transition-[clip-path]"
@@ -217,8 +240,8 @@ export function TOCItem({
           aria-hidden
           xmlns="http://www.w3.org/2000/svg"
           className={cn(
-            'absolute -top-1.5 inset-s-0 bottom-0 h-[calc(100%+--spacing(1.5))] -z-1 rtl:-scale-x-100',
-            l1 !== l2 && 'h-full bottom-1.5',
+            "absolute -top-1.5 inset-s-0 bottom-0 h-[calc(100%+--spacing(1.5))] -z-1 rtl:-scale-x-100",
+            l1 !== l2 && "h-full bottom-1.5",
           )}
           style={{
             width: Math.max(l0, l1) + 9,
@@ -235,14 +258,14 @@ export function TOCItem({
           )}
           <line
             x1={l1 + 0.5}
-            y1={l0 === l1 ? '6' : '12'}
+            y1={l0 === l1 ? "6" : "12"}
             x2={l1 + 0.5}
             y2="100%"
             strokeWidth="1"
             className="stroke-fd-foreground/10"
           />
           {item._step !== undefined && (
-            <g transform={`translate(${l1 + 0.5}, ${l1 === l2 ? '3' : '6'})`}>
+            <g transform={`translate(${l1 + 0.5}, ${l1 === l2 ? "3" : "6"})`}>
               <circle cx="0" cy="50%" r="8" className="fill-fd-muted" />
               <text
                 x="0"
@@ -266,9 +289,9 @@ export function TOCItem({
       href={item.url}
       {...props}
       className={cn(
-        'prose prose-sm relative py-1.5 scroll-m-4 text-fd-muted-foreground hover:text-fd-accent-foreground transition-colors wrap-anywhere data-[active=true]:text-fd-primary',
-        isFirst && 'pt-0',
-        isLast && 'pb-0',
+        "relative py-1.5 font-body text-body-md scroll-m-4 text-light-on-surface-variant hover:text-light-on-surface transition-colors wrap-anywhere data-[active=true]:text-light-primary dark:text-dark-on-surface-variant dark:hover:text-dark-on-surface dark:data-[active=true]:text-dark-primary",
+        isFirst && "pt-0", // default.tsx only; keep whatever your clerk version has
+        isLast && "pb-0",
         props.className,
       )}
       style={{

@@ -45,12 +45,17 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         footer: <Resources />,
       }}
     >
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">
+      <DocsTitle className="font-display text-display-md-mobile sm:text-display-md uppercase text-light-on-surface dark:text-dark-on-surface">
+        {page.data.title}
+      </DocsTitle>
+      <DocsDescription className="mb-0 font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
         {page.data.description}
       </DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
-        {/* <MarkdownCopyButton markdownUrl={markdownUrl} /> */}
+      <div className="flex flex-row gap-2 items-center pb-6 border-b-2 border-light-on-surface dark:border-dark-outline-variant">
+        <MarkdownCopyButton
+          className="[&_svg]:text-current"
+          markdownUrl={markdownUrl}
+        />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}

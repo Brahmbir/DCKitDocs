@@ -14,7 +14,7 @@ const variants = {
   ghost:
     "text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:ring-fd-ring hover:bg-fd-accent hover:text-fd-accent-foreground",
   secondary:
-    "bg-light-inverse-surface text-light-inverse-on-surface hover:-translate-y-0.5 dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface",
+    "bg-light-inverse-surface text-light-inverse-on-surface hover:-translate-y-0.5 dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface [&_svg]:text-current",
 } as const;
 
 export const buttonVariants = cva(

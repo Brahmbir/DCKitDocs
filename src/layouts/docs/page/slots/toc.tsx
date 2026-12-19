@@ -89,7 +89,7 @@ export function TOC({
       aria-labelledby="toc-title"
       {...container}
       className={cn(
-        "sticky top-(--fd-docs-row-1) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] flex flex-col [grid-area:toc] w-(--fd-toc-width) pt-12 pe-4 pb-2 xl:layout:[--fd-toc-width:268px] max-xl:hidden",
+        "sticky  top-(--fd-docs-row-1) h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] flex flex-col [grid-area:toc] w-(--fd-toc-width) pt-12 pe-4 pb-2 xl:layout:[--fd-toc-width:268px] max-xl:hidden",
         // AI chat takes its place
         "transition-[opacity,visibility] duration-300",
         aiChat?.open && aiChat.panel && "invisible opacity-0",
@@ -99,7 +99,7 @@ export function TOC({
       {header}
       <h3
         id="toc-title"
-        className="inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground"
+        className="inline-flex font-label text-label-sm uppercase items-center gap-1.5 text-sm text-fd-muted-foreground"
       >
         <Text className="size-4" />
         {t("On this page")}
