@@ -1,149 +1,148 @@
 import Link from "next/link";
-import {
-  Terminal,
-  Home,
-  BookOpen,
-  Layers,
-  ArrowRight,
-  AlertTriangle,
-} from "lucide-react";
-import { latestVersion } from "@/lib/shared";
+import { ArrowRight, BookOpen, ExternalLink, Home } from "lucide-react";
+import { gitConfig, latestVersion } from "@/lib/shared";
+
+const focus =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary";
+const rowCls = `group flex items-center justify-between gap-gutter-md py-gutter-xs text-light-on-surface transition-colors duration-state-change hover:text-light-primary dark:text-dark-on-surface dark:hover:text-dark-primary ${focus}`;
 
 export default function NotFound() {
-  const docsBasePath = `/docs${latestVersion.url}`;
+  const docs = `/docs${latestVersion.url}`;
+  const github = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 
-  const suggestedLinks = [
-    {
-      title: "Quickstart Guide",
-      category: "Getting Started",
-      href: docsBasePath,
-      icon: BookOpen,
-    },
-    {
-      title: "API Reference",
-      category: "Components",
-      href: `${docsBasePath}/api_reference`,
-      icon: Layers,
-    },
-    {
-      title: "About DCKit",
-      category: "About",
-      href: "/about",
-      icon: Terminal,
-    },
+  const suggested = [
+    { title: "Quickstart Guide", href: docs },
+    { title: "API Reference", href: `${docs}/api_reference` },
+    { title: "About DCKit", href: "/about" },
   ];
 
   return (
-    <main className="min-h-[85vh] flex flex-col items-center justify-center px-4 sm:px-6 pt-20 pb-16 font-mono bg-fd-background bg-[radial-gradient(#66706455_0.8px,transparent_0.8px)] bg-position-[0_0] bg-size-[22px_22px]">
-      <div className="w-full max-w-3xl flex flex-col items-center text-center">
-        {/* Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fd-error/10 border border-fd-error/30 text-xs font-semibold text-fd-error mb-8">
-          <AlertTriangle className="w-3.5 h-3.5" />
-          <span>STATUS: 404 // ADDRESS_UNRESOLVED</span>
+    <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-12 items-center gap-gutter-lg px-gutter-md py-gutter-lg sm:gap-gutter-xl sm:px-gutter-xl sm:py-gutter-xl">
+      {/* Poster */}
+      <section
+        aria-label="404 error poster"
+        className="relative col-span-12 flex min-h-80 flex-col justify-between overflow-hidden border border-light-outline-variant bg-light-primary-container p-gutter-lg shadow-xl sm:min-h-96 sm:p-gutter-xl lg:col-span-7 dark:border-dark-outline-variant dark:bg-dark-primary-container"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-10 flex gap-gutter-md opacity-95 sm:right-16"
+        >
+          <div className="w-4 bg-light-surface-container-low sm:w-6 dark:bg-dark-surface-container-low" />
+          <div className="w-7 bg-light-surface-container-low sm:w-10 dark:bg-dark-surface-container-low" />
         </div>
 
-        {/* 404 Display */}
-        <div className="relative mb-6">
-          <span className="font-extrabold text-7xl sm:text-9xl tracking-tight text-fd-primary/90 select-none">
-            404
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+          <span className="border border-light-on-surface bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container-low dark:text-dark-on-surface">
+            ERR // 404_NOT_FOUND
           </span>
-
-          <span className="absolute inset-0 font-extrabold text-7xl sm:text-9xl tracking-tight text-fd-primary opacity-20 blur-sm pointer-events-none select-none">
-            404
+          <span className="bg-light-inverse-surface px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-light-inverse-on-surface dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface">
+            DCKIT DOCS
           </span>
         </div>
 
-        <h1 className="font-bold text-2xl sm:text-3xl text-fd-card-foreground mb-3 tracking-tight">
-          Module or Route Not Found
-        </h1>
+        <div className="relative z-10 -mx-gutter-lg my-gutter-lg bg-light-inverse-surface px-gutter-lg py-gutter-md shadow-lg sm:-mx-gutter-xl sm:my-gutter-xl sm:px-gutter-xl sm:py-gutter-lg dark:bg-dark-inverse-surface">
+          <h1 className="font-display text-[80px] font-bold uppercase leading-19 tracking-tighter tabular-nums text-light-inverse-on-surface sm:text-display-lg dark:text-dark-inverse-on-surface">
+            404
+          </h1>
+        </div>
 
-        <p className="text-xs sm:text-sm text-fd-muted-foreground max-w-lg mb-8 leading-relaxed">
-          The requested documentation path does not exist or has been relocated
-          in the engine pipeline.
-        </p>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+          <span className="font-label text-label-lg uppercase text-light-on-primary-container dark:text-dark-on-primary-container">
+            MISSING DOCUMENTATION ROUTE
+          </span>
+          <span className="max-w-50 truncate bg-light-inverse-surface px-gutter-sm py-gutter-xs font-code text-code-md text-light-inverse-on-surface sm:max-w-70 dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface">
+            ADDRESS_UNRESOLVED
+          </span>
+        </div>
+      </section>
 
-        {/* Diagnostics Box */}
-        <div className="w-full max-w-xl text-left rounded-xl bg-fd-card border border-fd-border p-4 mb-8 text-xs font-mono">
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-fd-border text-fd-muted-foreground text-[11px]">
-            <span className="flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-fd-primary" />
-              <span>sys_router // diagnostics</span>
+      {/* Recovery card */}
+      <section
+        aria-label="Recovery actions"
+        className="relative col-span-12 pt-gutter-md lg:col-span-5"
+      >
+        <div
+          aria-hidden="true"
+          className="masking-tape pointer-events-none absolute left-10 top-1 z-20 h-5 w-20 -rotate-3 bg-light-tape/85 dark:bg-dark-tape/85"
+        />
+        <div
+          aria-hidden="true"
+          className="masking-tape pointer-events-none absolute right-10 top-1 z-20 h-5 w-16 rotate-2 bg-light-tape/85 dark:bg-dark-tape/85"
+        />
+
+        <div className="torn-card flex flex-col gap-gutter-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-xl sm:p-gutter-xl md:-rotate-1 dark:border-dark-outline-variant dark:bg-dark-surface-container-low">
+          <div className="flex flex-col gap-gutter-sm">
+            <span className="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary">
+              ROUTE NOT REGISTERED
             </span>
-
-            <span className="text-fd-error font-semibold">[ERR_NOT_FOUND]</span>
+            <h2 className="text-balance font-headline text-headline-lg-mobile text-light-on-surface sm:text-headline-lg dark:text-dark-on-surface">
+              Page Not Found
+            </h2>
+            <p className="text-pretty font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              The requested documentation path does not exist or has been
+              relocated.
+            </p>
           </div>
 
-          <div className="space-y-1">
-            <div className="text-fd-muted-foreground">
-              <span className="text-fd-primary">&gt;</span>{" "}
-              sys_route.resolve(request.pathname)
-            </div>
-
-            <div className="text-fd-error/70">
-              [ERROR] Failed to map URI to documented node or component
-              registry.
-            </div>
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-          <Link
-            href="/"
-            className="px-5 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider bg-fd-primary hover:brightness-110 text-fd-primary-foreground transition-all inline-flex items-center gap-2"
-          >
-            <Home className="w-4 h-4" />
-            <span>[ RETURN HOME ]</span>
-          </Link>
-
-          <Link
-            href={docsBasePath}
-            className="px-5 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider bg-fd-secondary hover:bg-fd-muted text-fd-secondary-foreground border border-fd-border transition-colors inline-flex items-center gap-2"
-          >
-            <BookOpen className="w-4 h-4 text-fd-primary" />
-            <span>BROWSE DOCS</span>
-          </Link>
-        </div>
-
-        {/* Suggested Links */}
-        <div className="w-full max-w-xl text-left">
-          <div className="text-xs font-bold text-fd-muted-foreground uppercase tracking-wider mb-3 px-1">
-            Suggested Documentation Nodes
+          <div className="flex flex-wrap items-center gap-gutter-md">
+            <Link
+              href="/"
+              className={`torn-btn inline-flex shrink-0 items-center gap-gutter-xs whitespace-nowrap bg-light-primary px-gutter-lg py-gutter-sm font-label text-label-lg uppercase text-light-on-primary shadow-md transition-transform duration-state-change hover:-translate-y-0.5 dark:bg-dark-primary dark:text-dark-on-primary ${focus}`}
+            >
+              <Home
+                className="size-4 shrink-0"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+              <span>Return Home</span>
+            </Link>
+            <Link
+              href={docs}
+              className={`inline-flex shrink-0 items-center gap-gutter-xs whitespace-nowrap border-2 border-light-on-surface bg-light-surface-container-low px-gutter-lg py-gutter-sm font-label text-label-lg uppercase text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:hover:bg-dark-surface-container-low ${focus}`}
+            >
+              <BookOpen
+                className="size-4 shrink-0"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+              <span>Browse Docs</span>
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {suggestedLinks.map((link) => {
-              const Icon = link.icon;
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="flex items-center justify-between p-3 rounded-xl bg-fd-card hover:bg-fd-secondary border border-fd-border text-left text-xs transition-all group"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-6 h-6 rounded bg-fd-accent text-fd-primary flex items-center justify-center shrink-0">
-                      <Icon className="w-3.5 h-3.5" />
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="font-semibold text-fd-card-foreground truncate group-hover:text-fd-primary transition-colors">
-                        {link.title}
-                      </div>
-
-                      <div className="text-[10px] text-fd-muted-foreground">
-                        {link.category}
-                      </div>
-                    </div>
-                  </div>
-
-                  <ArrowRight className="w-3.5 h-3.5 text-fd-muted-foreground group-hover:text-fd-primary group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+          <div className="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md dark:border-dark-outline-variant">
+            <span className="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Suggested Pages
+            </span>
+            <div className="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              {suggested.map((l) => (
+                <Link key={l.href} href={l.href} className={rowCls}>
+                  <span className="font-title text-title-md">{l.title}</span>
+                  <ArrowRight
+                    className="size-4 shrink-0 transition-transform duration-state-change group-hover:translate-x-0.5"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
                 </Link>
-              );
-            })}
+              ))}
+              <a
+                href={github}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={rowCls}
+              >
+                <span className="font-title text-title-md">
+                  GitHub Repository
+                </span>
+                <ExternalLink
+                  className="size-4 shrink-0 transition-transform duration-state-change group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

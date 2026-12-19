@@ -5,7 +5,13 @@ import { Contrast } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({
+  className,
+  hidden = false,
+}: {
+  className?: string;
+  hidden?: boolean;
+}) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -29,7 +35,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         )}
       >
         <Contrast className="size-4 shrink-0" aria-hidden="true" />
-        <span className="min-w-[14ch]">
+        <span className={cn("min-w-[14ch] inline-block", hidden && "hidden")}>
           {dark ? "INVERTED PRINT" : "AGED PAPER"}
         </span>
       </button>

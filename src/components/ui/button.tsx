@@ -12,7 +12,7 @@ const variants = {
   outline:
     "border-2 border-light-on-surface text-light-on-surface hover:bg-light-surface-container-low dark:border-dark-outline-variant dark:text-dark-on-surface dark:hover:bg-dark-surface-container-low",
   ghost:
-    "text-light-on-surface-variant focus-visible:ring-fd-ring hover:bg-fd-accent hover:text-fd-accent-foreground",
+    "text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:ring-fd-ring hover:bg-fd-accent hover:text-fd-accent-foreground",
   secondary:
     "bg-light-inverse-surface text-light-inverse-on-surface hover:-translate-y-0.5 dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface",
 } as const;
