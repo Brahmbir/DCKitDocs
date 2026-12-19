@@ -22,6 +22,7 @@ import {
 } from "@/components/mdx-components";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
+import { mdxElements } from "./mdx-elements";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
