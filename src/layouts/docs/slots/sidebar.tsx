@@ -17,7 +17,7 @@ import { LinkItem } from "fumadocs-ui/layouts/shared";
 import { SidebarTabsDropdown } from "../../../components/docs-sidebar/tabs/dropdown";
 
 const itemVariants = cva(
-  "relative flex flex-row items-center gap-2 rounded-lg p-2 text-start text-fd-muted-foreground wrap-anywhere [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative flex flex-row items-center gap-2 rounded-sm p-2 text-start text-fd-muted-foreground wrap-anywhere [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -132,7 +132,7 @@ export function Sidebar({
                 <ChevronDown className="ms-auto size-3.5" />
               </slots.languageSelect.root>
             )}
-            <div className="flex text-fd-muted-foreground items-center border bg-fd-secondary/50 p-0.5 pe-0 rounded-lg empty:hidden">
+            <div className="flex text-fd-muted-foreground items-center border bg-fd-secondary/50 p-0.5 pe-0 rounded-md empty:hidden">
               {iconLinks.map((item, i) => (
                 <LinkItem
                   key={i}
@@ -247,7 +247,7 @@ function SidebarContent({
               className={cn(
                 "absolute flex flex-col w-full inset-s-0 inset-y-0 items-end bg-fd-card text-sm border-e duration-250 *:w-(--fd-sidebar-width)",
                 collapsed && [
-                  "inset-y-2 rounded-xl transition-transform border w-(--fd-sidebar-width)",
+                  "inset-y-2 rounded-md transition-transform border w-(--fd-sidebar-width)",
                   hovered
                     ? "shadow-lg translate-x-2 rtl:-translate-x-2"
                     : "-translate-x-(--fd-sidebar-width) rtl:translate-x-full",

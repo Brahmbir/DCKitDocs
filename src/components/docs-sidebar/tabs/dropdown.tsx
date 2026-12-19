@@ -1,13 +1,13 @@
-'use client';
-import { Check, ChevronsUpDown } from 'lucide-react';
-import { type ComponentProps, type ReactNode, useMemo, useState } from 'react';
-import Link from 'fumadocs-core/link';
-import { usePathname } from 'fumadocs-core/framework';
-import { cn } from '../../../lib/cn';
-import { useSidebar } from '../base';
-import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover';
-import { isLayoutTabActive, type LayoutTab } from 'fumadocs-ui/layouts/shared';
-import { useTabsGroups, useTreePath } from 'fumadocs-ui/contexts/tree';
+"use client";
+import { Check, ChevronsUpDown } from "lucide-react";
+import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
+import Link from "fumadocs-core/link";
+import { usePathname } from "fumadocs-core/framework";
+import { cn } from "../../../lib/cn";
+import { useSidebar } from "../base";
+import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
+import { isLayoutTabActive, type LayoutTab } from "fumadocs-ui/layouts/shared";
+import { useTabsGroups, useTreePath } from "fumadocs-ui/contexts/tree";
 
 export type SidebarTabWithProps = LayoutTab;
 
@@ -22,11 +22,16 @@ export function SidebarTabsDropdown({
 }: {
   placeholder?: ReactNode;
   options: LayoutTab[];
-} & ComponentProps<'button'>) {
+} & ComponentProps<"button">) {
   const groups = useTabsGroups(options);
 
   return groups.map((group, i) => (
-    <Dropdown key={i} options={group.options} placeholder={placeholder} {...props} />
+    <Dropdown
+      key={i}
+      options={group.options}
+      placeholder={placeholder}
+      {...props}
+    />
   ));
 }
 
@@ -37,7 +42,7 @@ function Dropdown({
 }: {
   placeholder?: ReactNode;
   options: LayoutTab[];
-} & ComponentProps<'button'>) {
+} & ComponentProps<"button">) {
   const [open, setOpen] = useState(false);
   const { closeOnRedirect } = useSidebar();
   const pathname = usePathname();
@@ -54,7 +59,9 @@ function Dropdown({
 
   const item = selected ? (
     <>
-      <div className="size-9 shrink-0 empty:hidden md:size-5">{selected.icon}</div>
+      <div className="size-9 shrink-0 empty:hidden md:size-5">
+        {selected.icon}
+      </div>
       <div>
         <p className="text-sm font-medium">{selected.title}</p>
         <p className="text-sm text-fd-muted-foreground empty:hidden md:hidden">
@@ -72,7 +79,7 @@ function Dropdown({
         <PopoverTrigger
           {...props}
           className={cn(
-            'flex items-center gap-2 rounded-lg p-2 border bg-fd-secondary/50 text-start text-fd-secondary-foreground transition-colors hover:bg-fd-accent data-[popup-open]:bg-fd-accent data-[popup-open]:text-fd-accent-foreground',
+            "flex items-center gap-2 rounded-sm p-2 border bg-fd-secondary/50 text-start text-fd-secondary-foreground transition-colors hover:bg-fd-accent data-[popup-open]:bg-fd-accent data-[popup-open]:text-fd-accent-foreground",
             props.className,
           )}
         >
@@ -92,11 +99,13 @@ function Dropdown({
               onClick={onClick}
               {...item.props}
               className={cn(
-                'flex items-center gap-2 rounded-lg p-1.5 hover:bg-fd-accent hover:text-fd-accent-foreground',
+                "flex items-center gap-2 rounded-lg p-1.5 hover:bg-fd-accent hover:text-fd-accent-foreground",
                 item.props?.className,
               )}
             >
-              <div className="shrink-0 size-9 md:mb-auto md:size-5 empty:hidden">{item.icon}</div>
+              <div className="shrink-0 size-9 md:mb-auto md:size-5 empty:hidden">
+                {item.icon}
+              </div>
               <div>
                 <p className="text-sm font-medium leading-none">{item.title}</p>
                 <p className="text-[0.8125rem] text-fd-muted-foreground mt-1 empty:hidden">
@@ -106,8 +115,8 @@ function Dropdown({
 
               <Check
                 className={cn(
-                  'shrink-0 ms-auto size-3.5 text-fd-primary',
-                  !isActive && 'invisible',
+                  "shrink-0 ms-auto size-3.5 text-fd-primary",
+                  !isActive && "invisible",
                 )}
               />
             </Link>
