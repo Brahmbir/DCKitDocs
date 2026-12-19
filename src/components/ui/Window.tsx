@@ -21,18 +21,21 @@ const FIXED_H: Record<WindowSize, string> = {
 
 interface WindowProps {
   title?: ReactNode;
-  leading?: ReactNode; // before title (e.g. menu button)
-  actions?: ReactNode; // right side of header
+  leading?: ReactNode;
+  actions?: ReactNode;
   children: ReactNode;
+  size?: WindowSize; // new
+  fixed?: boolean; // new: fixed height instead of max-height
   className?: string;
   bodyClassName?: string;
 }
-
 export function Window({
   title,
   leading,
   actions,
   children,
+  size = "auto",
+  fixed = false,
   className,
   bodyClassName,
 }: WindowProps) {
@@ -43,18 +46,13 @@ export function Window({
         className,
       )}
     >
-      <figcaption className="flex flex-wrap items-center justify-between gap-gutter-md bg-light-inverse-surface px-gutter-md py-gutter-sm text-light-inverse-on-surface">
-        <div className="flex min-w-0 items-center gap-gutter-sm">
-          {leading}
-          <span className="truncate font-code text-[12px] leading-4.5 font-medium">
-            {title}
-          </span>
-        </div>
-        {actions}
+      <figcaption className="flex flex-wrap items-center justify-between gap-gutter-md bg-light-inverse-surface px-gutter-md py-gutter-sm text-light-inverse-on-surface dark:bg-dark-inverse-surface dark:text-dark-inverse-on-surface">
+        {/* unchanged */}
       </figcaption>
       <div
         className={cn(
           "relative min-w-0 overflow-auto text-left text-xs sm:text-sm",
+          fixed ? FIXED_H[size] : MAX_H[size],
           bodyClassName,
         )}
       >
