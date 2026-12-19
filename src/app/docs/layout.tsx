@@ -1,7 +1,7 @@
 import { source } from "@/lib/source";
 import { DocsLayout } from "@/layouts/docs";
 import { baseOptions } from "@/lib/layout.shared";
-import { ThemeToggle } from "@/components/ui/ThemeSwitch";
+// import { ThemeToggle } from "@/components/ui/ThemeSwitch";
 
 import {
   SearchTriggerSM,

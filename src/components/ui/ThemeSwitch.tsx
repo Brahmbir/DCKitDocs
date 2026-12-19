@@ -1,4 +1,5 @@
 "use client";
+
 import { useTheme } from "next-themes";
 import { Contrast } from "lucide-react";
 import { useEffect, useState } from "react";

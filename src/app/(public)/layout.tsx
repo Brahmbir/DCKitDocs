@@ -15,7 +15,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <HomeLayout
       slots={{
-        header: SiteHeader,
+        // header: SiteHeader,
         searchTrigger: { sm: SearchTriggerSM, full: SearchTriggerFull },
       }}
       {...options}
