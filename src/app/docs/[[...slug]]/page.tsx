@@ -12,9 +12,9 @@ import { getMDXComponents } from "@/components/util/mdx";
 import type { Metadata } from "next";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import {
+  docsRepo,
   getPageImageUrl,
   getPageMarkdownUrl,
-  gitConfig,
   latestVersion,
 } from "@/lib/shared";
 import Resources from "@/components/docs/Resources";
@@ -58,7 +58,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${page.path}`}
+          githubUrl={`https://github.com/${docsRepo.user}/${docsRepo.repo}/blob/${docsRepo.branch}/content/docs/${page.path}`}
         />
       </div>
       <DocsBody>

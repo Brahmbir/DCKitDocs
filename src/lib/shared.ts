@@ -11,6 +11,8 @@ export const gitConfig = {
   repo: "DCKit",
   branch: "main",
 };
+// lib/shared.ts
+export const docsRepo = { user: "Brahmbir", repo: "DCKitDocs", branch: "main" };
 
 const getContentUrl = createGetUrl(docsContentRoute);
 
