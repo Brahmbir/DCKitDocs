@@ -19,7 +19,7 @@ export function Header(props: ComponentProps<"header">) {
       data-transparent={isNavTransparent}
       {...props}
       className={cn(
-        "[grid-area:header] sticky top-(--fd-docs-row-1) z-30 flex items-center ps-4 pe-2.5 border-b transition-colors backdrop-blur-sm h-(--fd-header-height) md:hidden max-md:layout:[--fd-header-height:--spacing(14)] data-[transparent=false]:bg-fd-background/80",
+        "[grid-area:header] sticky top-(--fd-docs-row-1) z-30 flex items-center ps-gutter-md pe-gutter-sm h-(--fd-header-height) border-b-2 border-light-on-surface bg-light-surface/95 backdrop-blur-[2px] transition-colors duration-state-change md:hidden max-md:layout:[--fd-header-height:--spacing(16)] dark:border-dark-outline-variant dark:bg-dark-surface/95",
         props.className,
       )}
     >

@@ -245,9 +245,9 @@ function SidebarContent({
               data-hovered={collapsed && hovered}
               inert={collapsed && !hovered}
               className={cn(
-                "absolute flex flex-col w-full inset-s-0 inset-y-0 items-end bg-fd-card text-sm border-e duration-250 *:w-(--fd-sidebar-width)",
+                "absolute outline-2 outline-light-on-surface dark:outline-dark-outline-variant border-0 border-light-on-surface dark:border-dark-outline-variant flex flex-col w-full inset-s-0 inset-y-0 items-end bg-fd-card text-sm duration-250 *:w-(--fd-sidebar-width)",
                 collapsed && [
-                  "inset-y-2 rounded-md transition-transform border w-(--fd-sidebar-width)",
+                  "inset-y-2 rounded-sm outline-0! border-2! transition-transform w-(--fd-sidebar-width)",
                   hovered
                     ? "shadow-lg translate-x-2 rtl:-translate-x-2"
                     : "-translate-x-(--fd-sidebar-width) rtl:translate-x-full",
@@ -267,7 +267,7 @@ function SidebarContent({
           <div
             data-sidebar-panel=""
             className={cn(
-              "fixed flex top-[calc(--spacing(4)+var(--fd-docs-row-3))] inset-s-4 shadow-lg transition-opacity rounded-md p-0.5 border bg-fd-muted text-fd-muted-foreground z-10",
+              "fixed flex top-[calc(--spacing(4)+var(--fd-docs-row-3))] inset-s-4 shadow-lg transition-opacity rounded-sm p-0.5 border-2 border-light-on-surface dark:border-dark-outline-variant bg-fd-muted text-fd-muted-foreground z-10",
               (!collapsed || hovered) && "pointer-events-none opacity-0",
             )}
             inert={!collapsed || hovered}

@@ -89,7 +89,7 @@ export function Header(props: ComponentProps<"header">) {
       // defaults to <ul>, but its children (nav title, link groups, controls) are not <li> —
       // render a <div> for valid list semantics, like the Radix UI variant does with `asChild`
       render={<div />}
-      className="flex h-16 w-full mx-auto max-w-(--fd-layout-width) items-center px-gutter-md sm:px-gutter-xl"
+      className="flex h-16 w-full mx-auto max-w-(--fd-layout-width) items-center px-gutter-md"
     >
       {slots.navTitle && (
         <slots.navTitle className="inline-flex items-center gap-2.5 font-semibold" />
