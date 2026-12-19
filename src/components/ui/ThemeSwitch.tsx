@@ -42,3 +42,6 @@ export function ThemeToggle({
     </div>
   );
 }
+export function ThemeToggleIcon({ className }: { className?: string }) {
+  return <ThemeToggle className={className} hidden={true} />;
+}
