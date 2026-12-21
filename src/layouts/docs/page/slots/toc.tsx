@@ -212,7 +212,7 @@ export function TOCPopover({
           // not the page banner
           role="none"
           className={cn(
-            "border-2 border-t-0 border-light-on-surface dark:border-dark-outline-variant rounded-sm backdrop-blur-sm transition-colors",
+            "outline outline-light-on-surface dark:outline-dark-outline-variant rounded-none backdrop-blur-sm transition-colors",
             (!isNavTransparent || open) && "bg-fd-background/80",
             open && "shadow-lg",
           )}
