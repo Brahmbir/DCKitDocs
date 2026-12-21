@@ -29,7 +29,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
     <SearchDialog {...search} {...props}>
       <SearchDialogOverlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md transition-opacity duration-200" />
 
-      <SearchDialogContent className="rounded-md fixed left-1/2 top-16 sm:top-24 -translate-x-1/2 z-50 w-full max-w-2xl bg-fd-popover border border-fd-border shadow-2xl overflow-hidden font-mono text-xs flex flex-col max-h-[85vh] animate-in fade-in-0 zoom-in-95 duration-150">
+      <SearchDialogContent className="rounded-md fixed left-1/2 top-16 sm:top-24 -translate-x-1/2 z-50 w-95/100 max-w-2xl bg-fd-popover border border-fd-border shadow-2xl overflow-hidden font-mono text-xs flex flex-col max-h-[85vh] animate-in fade-in-0 zoom-in-95 duration-150">
         <SearchDialogHeader className="relative flex items-center gap-3 px-4 py-3.5 border-b border-fd-border bg-fd-card">
           <div className="flex rounded-sm items-center justify-center w-7 h-7 bg-fd-accent border border-fd-border text-fd-primary shrink-0">
             <SearchDialogIcon className="w-3.5 h-3.5 text-fd-primary" />

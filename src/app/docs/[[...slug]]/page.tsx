@@ -18,6 +18,7 @@ import {
   latestVersion,
 } from "@/lib/shared";
 import Resources from "@/components/docs/Resources";
+import { mdxElements } from "@/components/util/mdx-elements";
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const params = await props.params;
@@ -65,7 +66,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         <MDX
           components={getMDXComponents({
             // this allows you to link to other pages with relative file paths
-            a: createRelativeLink(source, page),
+            a: createRelativeLink(source, page, mdxElements.a),
           })}
         />
       </DocsBody>

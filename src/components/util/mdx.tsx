@@ -1,6 +1,10 @@
+import type { ComponentProps } from "react";
+import type { MDXComponents } from "mdx/types";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import { CodeBlock } from "@/components/ui/CodeBlock";
+import { mdxElements } from "./mdx-elements";
+
 // import { CodeEditor } from "@/components/ui/CodeEditor";
 import {
   Steps,
@@ -20,15 +24,13 @@ import {
   FieldGroup,
   Field,
 } from "@/components/mdx-components";
-import type { MDXComponents } from "mdx/types";
-import type { ComponentProps } from "react";
-import { mdxElements } from "./mdx-elements";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
+    ...mdxElements, // new: sits between the fumadocs defaults and your overrides
     CodeBlock,
     // CodeEditor,
     Callout,
