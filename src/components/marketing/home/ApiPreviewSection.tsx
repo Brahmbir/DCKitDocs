@@ -1,7 +1,7 @@
 "use client";
 
 import { TapedSurface } from "@/components/marketing/shared/TornPaper";
-import { CodeBlock } from "@/components/ui/CodeBlock";
+import { CodeBlock } from "@/components/mdx-components/CodeBlock";
 import { cn } from "@/lib/cn";
 
 export interface ApiPreviewSectionProps {

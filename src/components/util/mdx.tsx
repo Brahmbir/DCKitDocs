@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import type { MDXComponents } from "mdx/types";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
-import { CodeBlock } from "@/components/ui/CodeBlock";
+import { CodeBlock } from "@/components/mdx-components/CodeBlock";
 import { mdxElements } from "./mdx-elements";
 
 // import { CodeEditor } from "@/components/ui/CodeEditor";

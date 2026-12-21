@@ -155,8 +155,11 @@ code {
 }
 
 .dark {
-  /* Fumadocs → (dark) */
+  --color-code-bg: var(--color-dark-surface-container-lowest);
+  --color-on-code: var(--color-dark-on-surface);
+  --color-code-muted: var(--color-dark-on-surface-variant);
 
+  /* Fumadocs → (dark) */
   --color-fd-background: var(--color-dark-background);
   --color-fd-foreground: var(--color-dark-on-background);
   --color-fd-muted: var(--color-dark-surface-container-low);
@@ -180,6 +183,10 @@ code {
 }
 
 @theme {
+  --color-code-bg: var(--color-light-surface-container-lowest); /* #ede5d5 */
+  --color-on-code: var(--color-light-on-surface); /* #1c1b19 */
+  --color-code-muted: var(--color-light-on-surface-variant); /* #48433e */
+
   /* Fumadocs → (light) */
   --color-fd-background: var(--color-light-background);
   --color-fd-foreground: var(--color-light-on-background);

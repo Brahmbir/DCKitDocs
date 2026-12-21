@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { cn } from "cn";
-import { Window } from "./Window";
+import { Window, WindowSize } from "./Window";
 
 export interface CodeVariant {
   lang: string; // shiki lang, also the id: "gdscript" | "csharp" | "ansi" ...
@@ -68,33 +68,43 @@ interface CodeBlockProps {
   title: string;
   variants: CodeVariant[];
   showSwitcher?: boolean; // default true; auto-hidden for a single variant
+  size?: WindowSize; // new: passes through to Window
+  fixed?: boolean; // new
   className?: string;
 }
-
 export function CodeBlock({
   title,
   variants,
   showSwitcher = true,
+  size = "auto",
+  fixed = false,
   className,
 }: CodeBlockProps) {
   const [lang, setLang] = useState(variants[0].lang);
   const current = variants.find((v) => v.lang === lang) ?? variants[0];
 
   return (
-    <Window
-      title={title}
-      className={className}
-      actions={
-        showSwitcher && variants.length > 1 ? (
+    <figure
+      className={cn(
+        "my-0 overflow-hidden rounded-none border-2 border-light-on-surface bg-light-surface-container-low dark:border-dark-outline-variant dark:bg-dark-surface-container",
+        className,
+      )}
+    >
+      <figcaption className="m-0! flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container px-gutter-sm py-gutter-xs text-on-code dark:bg-black/30">
+        <span className="min-w-0 truncate font-code text-label-sm font-medium">
+          {title}
+        </span>
+        {showSwitcher && variants.length > 1 && (
           <LangSwitcher
             variants={variants}
             active={current.lang}
             onChange={setLang}
           />
-        ) : null
-      }
-    >
-      <CodeBody variant={current} />
-    </Window>
+        )}
+      </figcaption>
+      <Window size={size} fixed={fixed} className="rounded-none border-0">
+        <CodeBody variant={current} />
+      </Window>
+    </figure>
   );
 }

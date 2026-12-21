@@ -4,7 +4,13 @@ import { cn } from "@/lib/cn";
 
 /** Fumadocs-compatible API: <Accordions type="single"><Accordion title="…">…</Accordion></Accordions>
  *  Native <details>: no client JS, keyboard/a11y for free. `single` uses the shared `name` attr for exclusivity. */
-export function Accordions({ type = "single", children }: { type?: "single" | "multiple"; children: ReactNode }) {
+export function Accordions({
+  type = "single",
+  children,
+}: {
+  type?: "single" | "multiple";
+  children: ReactNode;
+}) {
   const group = useId();
   return (
     <div
@@ -16,17 +22,29 @@ export function Accordions({ type = "single", children }: { type?: "single" | "m
   );
 }
 
-export function Accordion({ title, defaultOpen, name, children }: { title: ReactNode; defaultOpen?: boolean; name?: string; children: ReactNode }) {
+export function Accordion({
+  title,
+  defaultOpen,
+  name,
+  children,
+}: {
+  title: ReactNode;
+  defaultOpen?: boolean;
+  name?: string;
+  children: ReactNode;
+}) {
   return (
     <details name={name} open={defaultOpen} className="group">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md font-title text-title-md text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm font-title text-title-md! text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low dark:text-dark-on-surface dark:hover:bg-dark-surface-container [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronDown
           aria-hidden="true"
-          className={cn("size-5 shrink-0 text-light-on-surface-variant transition-transform group-open:rotate-180 group-open:text-light-primary dark:text-dark-on-surface-variant dark:group-open:text-dark-primary")}
+          className={cn(
+            "size-5 shrink-0 text-light-on-surface-variant transition-transform group-open:rotate-180 group-open:text-light-primary dark:text-dark-on-surface-variant dark:group-open:text-dark-primary",
+          )}
         />
       </summary>
-      <div className="px-gutter-lg pb-gutter-md font-body text-body-md text-pretty text-light-on-surface-variant dark:text-dark-on-surface-variant [&_code]:font-code [&_p]:m-0 [&_strong]:text-light-on-surface dark:[&_strong]:text-dark-on-surface">
+      <div className="px-gutter-md pb-gutter-md font-body text-body-md! text-pretty text-light-on-surface-variant dark:text-dark-on-surface-variant [&_code]:font-code [&_p]:m-0 [&_strong]:text-light-on-surface dark:[&_strong]:text-dark-on-surface">
         {children}
       </div>
     </details>
