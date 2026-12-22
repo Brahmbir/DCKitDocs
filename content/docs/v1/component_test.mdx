@@ -5,37 +5,93 @@ title: COMPONENT TEST
 ## Steps
 
 <Steps>
-  <Step title="Copy the add-on folder">Place `addons/dckit` into your project root.</Step>
-  <Step title="Enable the plugin">Open **Project → Project Settings → Plugins**.</Step>
-  <Step title="Register your first command">Call `DCKit.register_def` from `_ready()`.</Step>
+  <Step title="Copy the add-on folder">
+    Place `addons/dckit` into your project root.
+  </Step>
+  <Step title="Enable the plugin">
+    Open **Project → Project Settings → Plugins**.
+  </Step>
+  <Step title="Register your first command">
+    Call `DCKit.register_def` from `_ready()`.
+  </Step>
 </Steps>
 
 ## Callouts
 
-<TornCallout variant="warning" title="RELEASE STRIPPING">Console logic is omitted in release exports.</TornCallout>
-<TornCallout variant="info" title="AUTOLOAD SINGLETON">The plugin registers the singleton automatically.</TornCallout>
-<TornCallout variant="tip" title="SHORT ALIASES">Chain `.alias("tfc")` onto any `DCDefinition`.</TornCallout>
-<TornCallout variant="error" title="DUPLICATE COMMAND ID">Unregister old definitions on `_exit_tree()`.</TornCallout>
-<TornCallout variant="note" title="INPUT REMAPPING">If your game uses <Kbd>~</Kbd>, remap `toggle_key`.</TornCallout>
+<TornCallout variant="warning" title="RELEASE STRIPPING">
+  Console logic is omitted in release exports.
+</TornCallout>
+<TornCallout variant="info" title="AUTOLOAD SINGLETON">
+  The plugin registers the singleton automatically.
+</TornCallout>
+<TornCallout variant="tip" title="SHORT ALIASES">
+  Chain `.alias("tfc")` onto any `DCDefinition`.
+</TornCallout>
+<TornCallout variant="error" title="DUPLICATE COMMAND ID">
+  Unregister old definitions on `_exit_tree()`.
+</TornCallout>
+<TornCallout variant="note" title="INPUT REMAPPING">
+  If your game uses <Kbd>~</Kbd>, remap `toggle_key`.
+</TornCallout>
 
-<Callout type="warn" title="FUMADOCS COMPAT">Plain `Callout` now renders with the same design.</Callout>
+<Callout type="warn" title="FUMADOCS COMPAT">
+  Plain `Callout` now renders with the same design.
+</Callout>
 
 ## Code
 
 <CodeBlock
   title="register.gd"
   variants={[
-    { lang: "gdscript", label: "GDScript", code: "func _ready():\n\tDCKit.register_def(\"hello\")" },
-    { lang: "csharp", label: "C#", code: "public override void _Ready() => DCKitApi.RegisterDef(\"hello\");" },
+    {
+      lang: "gdscript",
+      label: "GDScript",
+      code: 'func _ready():\n\tDCKit.register_def("hello")',
+    },
+    {
+      lang: "csharp",
+      label: "C#",
+      code: 'public override void _Ready() => DCKitApi.RegisterDef("hello");',
+    },
   ]}
 />
 
+## Default fenced code
+
+```gdscript title="register.gd"
+func _ready() -> void:
+	DCKit.register_def("hello")
+```
+
+```py title="register.py"
+func _ready() -> void:
+	DCKit.register_def("hello")
+```
+
+```bash
+pnpm add dckit
+```
+
+Inline `DCKit.register_def()` uses the themed inline style.
+
 ## Parameters
 
-<ParamTable rows={[
-  { parameter: "id", type: "String", defaultValue: "—", description: "Unique command identifier." },
-  { parameter: "alias", type: "String", defaultValue: '""', description: "Short typing alias." },
-]} />
+<ParamTable
+  rows={[
+    {
+      parameter: "id",
+      type: "String",
+      defaultValue: "—",
+      description: "Unique command identifier.",
+    },
+    {
+      parameter: "alias",
+      type: "String",
+      defaultValue: '""',
+      description: "Short typing alias.",
+    },
+  ]}
+/>
 
 ## Badges & shortcuts
 
@@ -46,16 +102,22 @@ title: COMPONENT TEST
   <Badge variant="muted">MIT LICENSE</Badge>
 </BadgeRow>
 
-<KbdList bindings={[
-  { label: "Toggle console", keys: ["~"] },
-  { label: "Search docs", keys: ["Ctrl", "K"] },
-]} />
+<KbdList
+  bindings={[
+    { label: "Toggle console", keys: ["~"] },
+    { label: "Search docs", keys: ["Ctrl", "K"] },
+  ]}
+/>
 
 ## Fields
 
 <FieldGroup title="DCDefinition" subtitle="Resource">
-  <Field name="id" type="String">Unique identifier.</Field>
-  <Field name="alias" type="String" optional defaultValue="DEFAULT: ''">Shorthand for typing.</Field>
+  <Field name="id" type="String">
+    Unique identifier.
+  </Field>
+  <Field name="alias" type="String" optional defaultValue="DEFAULT: ''">
+    Shorthand for typing.
+  </Field>
 </FieldGroup>
 
 ## File tree
@@ -71,6 +133,8 @@ title: COMPONENT TEST
 ## FAQ
 
 <Accordions>
-  <Accordion title="Does it ship in release builds?" defaultOpen>Public calls stay as **safe no-ops**.</Accordion>
+  <Accordion title="Does it ship in release builds?" defaultOpen>
+    Public calls stay as **safe no-ops**.
+  </Accordion>
   <Accordion title="Can I use C#?">Yes, via `DCKitApi`.</Accordion>
 </Accordions>

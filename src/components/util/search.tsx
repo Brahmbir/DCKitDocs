@@ -37,7 +37,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
 
           <SearchDialogInput
             placeholder="Type a command, component, or doc topic..."
-            className="flex-1 bg-transparent text-sm font-medium text-fd-foreground placeholder:text-fd-muted-foreground focus:outline-none"
+            className="flex-1 bg-transparent text-base font-medium text-fd-foreground placeholder:text-fd-muted-foreground focus:outline-none"
           />
 
           <SearchDialogClose className="p-1 rounded-sm text-fd-muted-foreground hover:text-fd-foreground transition-colors cursor-pointer hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold bg-fd-muted border border-fd-border shadow-sm">
