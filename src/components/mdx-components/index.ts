@@ -6,3 +6,4 @@ export { Badge, BadgeRow } from "./Badge";
 export { FieldGroup, Field } from "./FieldGroup";
 export { Accordions, Accordion } from "./Accordion";
 export { Files, File, Folder } from "./Files";
+export { DocsPre } from "./DocsPre";

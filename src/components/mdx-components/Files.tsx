@@ -49,7 +49,7 @@ export function Files({
         className={cn(
           "flex flex-col gap-gutter-xs",
           root &&
-            "ml-gutter-md mt-gutter-sm border-l border-light-outline-variant pl-gutter-md dark:border-dark-outline-variant",
+            "ml-gutter-sm mt-gutter-sm border-l border-light-outline-variant pl-gutter-sm dark:border-dark-outline-variant",
         )}
       >
         {children}
@@ -73,7 +73,7 @@ export function File({
       ? SlidersHorizontal
       : FileText;
   return (
-    <div className="flex items-center justify-between gap-gutter-md py-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+    <div className="flex items-center justify-between gap-gutter-md text-light-on-surface dark:text-dark-on-surface">
       <span className="flex items-center gap-gutter-sm">
         <Icon className={cn("size-4 shrink-0", muted)} aria-hidden="true" />
         {name}
@@ -99,8 +99,8 @@ export function Folder({
 }) {
   return (
     <details open={defaultOpen} className="group">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-gutter-md py-gutter-xs text-light-on-surface dark:text-dark-on-surface [&::-webkit-details-marker]:hidden">
-        <span className="flex items-center gap-gutter-sm">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-gutter-md text-light-on-surface dark:text-dark-on-surface [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-gutter-sm mb-gutter-xs">
           <FolderIcon
             className={cn("size-4 shrink-0 group-open:hidden", muted)}
             aria-hidden="true"
@@ -113,7 +113,7 @@ export function Folder({
         </span>
         <Note note={note} accent={accent} />
       </summary>
-      <div className="ml-gutter-md flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-md dark:border-dark-outline-variant">
+      <div className="ml-gutter-sm flex flex-col gap-gutter-xs border-l border-light-outline-variant pl-gutter-sm dark:border-dark-outline-variant">
         {children}
       </div>
     </details>

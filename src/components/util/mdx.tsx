@@ -23,6 +23,7 @@ import {
   BadgeRow,
   FieldGroup,
   Field,
+  DocsPre,
 } from "@/components/mdx-components";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -31,6 +32,7 @@ export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     ...mdxElements, // new: sits between the fumadocs defaults and your overrides
+    pre: (props: ComponentProps<typeof DocsPre>) => <DocsPre {...props} />,
     CodeBlock,
     // CodeEditor,
     Callout,
