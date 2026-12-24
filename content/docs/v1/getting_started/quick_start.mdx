@@ -7,22 +7,26 @@ Install and enable the addon first ([Installation](./installation.mdx)).
 
 <Steps>
   <Step title="Add a script to a node">
+  
     ```gdscript title="console_setup.gd"
-    extends Node
-
     func _ready() -> void:
-    	DCKit.register_method("player.heal", heal, "Heals the player.")
-
-    func _input(event: InputEvent) -> void:
-    	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_QUOTELEFT:
-    		DCKit.toggle_console()
-    		get_viewport().set_input_as_handled()
-
-    func heal(amount: float = 10.0) -> String:
-    	return "healed %s" % amount
+      DCKit.register_method("player.heal", heal, "Heals the player.")
 
     func _exit_tree() -> void:
-    	DCKit.unregister("player.heal")
+      DCKit.unregister("player.heal")
+
+
+    func _input(event: InputEvent) -> void:
+      if (
+        event is InputEventKey and event.pressed
+        and not event.echo and event.keycode == KEY_QUOTELEFT
+      ):
+        DCKit.toggle_console()
+        get_viewport().set_input_as_handled()
+
+
+    func heal(amount: float = 10.0) -> String:
+      return "healed %s" % amount
     ```
 
   </Step>
@@ -35,8 +39,8 @@ Install and enable the addon first ([Installation](./installation.mdx)).
 </Steps>
 
 <TornCallout variant="tip" title="WHY _input">
-  The console's text field can consume the key first. Handling it in `_input`
-  lets the same key close the console.
+  The console's text field can consume the key first. Handling it in `_input` lets the same key
+  close the console.
 </TornCallout>
 
 ## What you get
@@ -50,7 +54,10 @@ Install and enable the addon first ([Installation](./installation.mdx)).
 ## Pause while the console is open
 
 ```gdscript
-DCKit.console_visibility_changed.connect(func(open): get_tree().paused = open)
+DCKit.console_visibility_changed.connect(
+	func(open):
+		get_tree().paused = open,
+	)
 ```
 
 Your toggle node needs `process_mode = PROCESS_MODE_ALWAYS`, or it stops receiving input while paused.

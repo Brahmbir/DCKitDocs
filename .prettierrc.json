@@ -1,0 +1,12 @@
+{
+  "overrides": [
+    {
+      "files": "*.mdx",
+      "options": {
+        "parser": "mdx",
+        "printWidth": 100,
+        "proseWrap": "preserve"
+      }
+    }
+  ]
+}

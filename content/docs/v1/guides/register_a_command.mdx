@@ -16,19 +16,27 @@ description: "Plain functions, context handlers, parameters and lifetime."
 ## Handler with context (full control)
 
 ```gdscript
+func _ready() -> void:
+	DCKit.register_definition(
+		DCDefinition.new("player.warp", _on_warp, "Teleports.", [
+			DCDefinition.Param.new("position", TYPE_VECTOR3)
+		]).alias("warp")
+	)
+
+
 func _on_warp(ctx: DCContext) -> DCResult:
 	if ctx.arg_count() != 1:
 		return DCResult.fail("Usage: player.warp <Vector3>")
+
 	var a := await ctx.arg(0)
 	if not a.success:
 		return a
+
 	if not a.value is Vector3:
 		return DCResult.fail("Expected a Vector3.")
+
 	player.global_position = a.value
 	return DCResult.say("Warped.")
-
-DCKit.register_definition(DCDefinition.new("player.warp", _on_warp, "Teleports.",
-	[DCDefinition.Param.new("position", TYPE_VECTOR3)]).alias("warp"))
 ```
 
 <TornCallout variant="warning" title="VALIDATE EVERYTHING">
