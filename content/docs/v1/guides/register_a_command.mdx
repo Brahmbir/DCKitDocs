@@ -27,7 +27,9 @@ func _on_warp(ctx: DCContext) -> DCResult:
 DCKit.register_definition(DCDefinition.new("player.warp", _on_warp, "Teleports.",
 	[DCDefinition.Param.new("position", TYPE_VECTOR3)]).alias("warp"))
 ```
-> Manual handlers must validate everything: count, `success`, type. Param hints never reject input.
+<TornCallout variant="warning" title="VALIDATE EVERYTHING">
+  Manual handlers must validate everything: count, `success`, type. Param hints never reject input.
+</TornCallout>
 
 ## Names
 Dot-separated identifiers, no leading digit per segment. **Case-sensitive.** Duplicates are refused (first one wins). Check the `bool` result.

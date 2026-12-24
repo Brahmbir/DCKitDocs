@@ -1,0 +1,40 @@
+---
+title: "Troubleshooting"
+description: "Common problems and fixes."
+---
+
+<Accordions>
+  <Accordion title="The console does not open">
+    No key is bound by default. Call `DCKit.toggle_console()` from your input code and check the plugin is enabled.
+  </Accordion>
+  <Accordion title="It works in the editor but not in my export">
+    Release exports strip the console unless `export/enable_in_release` is on.
+  </Accordion>
+  <Accordion title="Unknown command">
+    Names are case-sensitive. Run `list_cmd` to see what is registered.
+  </Accordion>
+  <Accordion title="Registration refused: lambda or anonymous function">
+    Pass a named method.
+  </Accordion>
+  <Accordion title="Registration refused: takes an Object">
+    Use `register_definition` and handle the arguments yourself.
+  </Accordion>
+  <Accordion title="Registration fails after reloading a scene">
+    The old command still exists. Unregister it in `_exit_tree()`.
+  </Accordion>
+  <Accordion title="A command is already running">
+    Inside a handler use `ctx.run_nested`. Otherwise wait, or call `DCKit.abort()`.
+  </Accordion>
+  <Accordion title="My variable is printed literally">
+    Plain quotes do not interpolate. Use `t"..."`.
+  </Accordion>
+  <Accordion title="My color or text after # disappears">
+    `#` starts a comment. Quote it: `"#ff0000"`.
+  </Accordion>
+  <Accordion title="BBCode tags show as text">
+    Use `log_rich` or `DCResult.rich()`.
+  </Accordion>
+  <Accordion title="bat says the file is outside the batch folder">
+    Move the file into the batch folder, or see [Batch files](../guides/use_batch_files.mdx).
+  </Accordion>
+</Accordions>

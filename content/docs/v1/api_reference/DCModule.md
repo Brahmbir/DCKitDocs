@@ -3,7 +3,7 @@ title: "DCModule"
 description: "Base class for command modules."
 ---
 
-See the [Modules guide](../guides/modules.md).
+See the [Modules guide](../guides/modules.mdx).
 
 ## Methods
 

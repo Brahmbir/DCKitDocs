@@ -1,0 +1,26 @@
+---
+title: "Keyboard"
+description: "Console shortcuts."
+---
+
+<KbdList
+  bindings={[
+    { label: "Run the line", keys: ["Enter"] },
+    { label: "Previous / next history", keys: ["Up", "Down"] },
+    { label: "History matching what you typed", keys: ["Ctrl", "Up"] },
+    { label: "Open suggestions", keys: ["Ctrl", "Space"] },
+    { label: "Info panel", keys: ["Ctrl", "Shift", "Space"] },
+  ]}
+/>
+
+## Using suggestions
+
+When the list **opens by itself**, <Kbd>Enter</Kbd> still runs your line. Press <Kbd>Tab</Kbd> to move into the list or <Kbd>Esc</Kbd> to close it.
+
+Once **inside the list** (or after opening it with the shortcut), move with <Kbd>Up</Kbd> <Kbd>Down</Kbd> or <Kbd>Tab</Kbd>, and accept with <Kbd>Enter</Kbd>.
+
+<TornCallout variant="note" title="MACOS">
+  Godot remaps the modifier, normally to Cmd.
+</TornCallout>
+
+No key opens the console by default. Bind one as shown in [Quick start](../getting_started/quick_start.mdx).

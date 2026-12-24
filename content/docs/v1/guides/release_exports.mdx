@@ -9,6 +9,8 @@ description: "What ships, and what to check first."
 - Gameplay must not depend on console commands or variables.
 
 ## Before enabling in release
-> Players get everything: `bat` (any file path if `batch_allow_outside_root` is on), `tree`, `sys.info`, `perf`, variables and your cheats.
->
-> **Warning:** logging is **on by default**, also in release builds that include the console. Commands are written exactly as typed, including passwords and tokens, to `user://DCKit/logs`. Turn off `logging/enabled` if that matters.
+<TornCallout variant="error" title="PLAYERS GET EVERYTHING">
+  Players get everything: `bat` (any file path if `batch_allow_outside_root` is on), `tree`, `sys.info`, `perf`, variables and your cheats.
+  
+  logging is **on by default**, also in release builds that include the console. Commands are written exactly as typed, including passwords and tokens, to `user://DCKit/logs`. Turn off `logging/enabled` if that matters.
+</TornCallout>

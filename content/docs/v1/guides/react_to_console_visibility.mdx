@@ -1,0 +1,16 @@
+---
+title: "Console visibility"
+description: "Show, hide and react to the console."
+---
+
+| Member | Kind |
+|---|---|
+| `show_console()`, `hide_console()`, `toggle_console()` | method |
+| `is_console_open()` | method |
+| `console_visibility_changed(is_open)` | signal |
+
+The autoload runs with `PROCESS_MODE_ALWAYS`, so the console works while the tree is paused.
+
+<TornCallout variant="warning" title="INPUT AND PAUSE">
+  Release the mouse / block gameplay input yourself while it is open. If you pause on open, restore the previous pause state on close.
+</TornCallout>

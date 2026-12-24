@@ -1,0 +1,26 @@
+---
+title: "Diagnostics"
+description: "Find commands, clear the log and profile."
+---
+
+## Finding commands
+
+```text
+list_cmd            # everything
+list_cmd var        # filter by name
+help math.clamp     # usage, aliases, parameters
+```
+
+## clear
+
+Removes all entries from the console log.
+
+## profile
+
+`profile <command>...` runs the commands in order and prints one timing report.
+
+```text
+profile (bat spawn_wave) (perf fps)
+```
+
+It stops at the first failure and keeps the partial report. For a single duration, [`time`](./utility_module.mdx) is enough.

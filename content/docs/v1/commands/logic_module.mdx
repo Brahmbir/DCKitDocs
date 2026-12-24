@@ -1,0 +1,60 @@
+---
+title: "Logic"
+description: "Branch, loop, compare and recover from errors."
+---
+
+## Branching
+
+`if <condition> <then> [else]` runs only the branch it picks.
+
+```text
+if (cmp.gt $hp 0) (echo alive) (echo dead)
+```
+
+False values are `null`, zero, empty text, `"false"`, `"no"` and `"off"`. Everything else is true.
+
+<TornCallout variant="warning" title="FAILED CONDITIONS">
+  If the condition itself fails, `if` returns that error and runs neither branch.
+</TornCallout>
+
+## Loops
+
+| Command | Behaviour | Limit |
+|---|---|---|
+| `repeat <count> <command>...` | Runs the commands `count` times; 0 or less does nothing | 1,000 |
+| `while <condition> <command>...` | Checks the condition before each pass | 10,000, then fails |
+
+```text
+var.set i 0
+while (cmp.lt $i 3) (echo $i) (var.set i (math.add $i 1))
+```
+
+Both stop at the first failing command and can be aborted.
+
+## Errors
+
+`try <command> [fallback]` runs the fallback if the command fails. Without a fallback, the failure is swallowed and the result is `null`.
+
+```text
+try (bat smoke) (echo "smoke test failed")
+```
+
+## Boolean helpers
+
+- `not <value>` flips truthiness.
+- `and <value>...` stops at the first false or failed value and returns the last one evaluated.
+- `or <value>...` returns the first true value, otherwise the last.
+
+## Comparing
+
+| Command | True when |
+|---|---|
+| `cmp.eq <a> <b>` / `cmp.neq` | equal / different (numbers as numbers, otherwise as text) |
+| `cmp.gt` `cmp.lt` `cmp.gte` `cmp.lte` | numeric order; non-numbers fail |
+| `cmp.in <value> <candidate>...` | text of `value` matches any candidate |
+| `cmp.contains <text> <substring>` | `text` contains `substring` |
+| `cmp.empty <value>` | empty text (spaces do not count as empty) |
+
+<TornCallout variant="note" title="TEXT MATCHING">
+  `cmp.in` compares text, so `1` and `1.0` do not match. Use `cmp.eq` for numbers.
+</TornCallout>

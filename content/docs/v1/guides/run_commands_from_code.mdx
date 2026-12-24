@@ -11,7 +11,9 @@ if not r.success: push_warning(r.full_message())
 - Only **one** `run()` at a time: a second returns "A command is already running."
 - Inside a handler use `await ctx.run_nested(line)` (returns an Array of results), not `DCKit.run`.
 - `DCKit.abort()` stops the current run. `DCKit.analyze(text)` checks without running.
-> Never concatenate untrusted text (chat, network, save files) into a command line: `;` starts a new command.
+<TornCallout variant="error" title="UNTRUSTED TEXT">
+  Never concatenate untrusted text (chat, network, save files) into a command line: `;` starts a new command.
+</TornCallout>
 
 ## Long-running handlers
 Use `if not await ctx.checkpoint(): return DCResult.fail("aborted")` in loops, and `await ctx.wait_for(signal)` instead of a bare await. Otherwise Stop cannot interrupt.

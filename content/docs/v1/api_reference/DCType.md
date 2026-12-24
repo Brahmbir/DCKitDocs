@@ -3,7 +3,7 @@ title: "DCType"
 description: "Custom constructor types."
 ---
 
-See the [Custom types guide](../guides/custom_types.md).
+See the [Custom types guide](../guides/custom_types.mdx).
 
 ## Properties
 

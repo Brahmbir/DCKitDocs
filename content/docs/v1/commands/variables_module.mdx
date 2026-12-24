@@ -1,0 +1,44 @@
+---
+title: "Variables"
+description: "Store values and reuse them in later commands."
+---
+
+```text
+var.set speed 250
+echo $speed
+var.set spawn Vector3(0, 2, 0)
+```
+
+Values keep their type, so `spawn` stays a `Vector3`. Names must start with a letter or underscore.
+
+| Command | What it does |
+|---|---|
+| `var.set <name> <value>` | Store a value, resolved now |
+| `var.setd <name> <expression>` | Store an expression that runs on every read |
+| `var.get <name> [default]` | Read a variable |
+| `var.exists <name>` | `true` or `false` |
+| `var.list [prefix]` | Names, optionally filtered by prefix |
+| `var.delete <name>` | Delete; fails if missing |
+| `var.try_delete <name>` | Delete; fine if missing |
+
+## Stored once or on every read
+
+```text
+var.set  a 1
+var.set  fixed (math.add $a 1)
+var.setd live  (math.add $a 1)
+var.set  a 10
+echo $fixed $live   # 2 11
+```
+
+## Missing values
+
+`var.get name` returns `null` for a missing variable. With a default, it is also used when the value is `null` or empty text.
+
+```text
+var.get difficulty normal
+```
+
+<TornCallout variant="tip" title="SHORTER FORM">
+  Inside a line, `${difficulty:normal}` does the same. See [Syntax](../syntax.mdx).
+</TornCallout>

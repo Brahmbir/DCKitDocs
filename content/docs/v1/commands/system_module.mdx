@@ -1,0 +1,36 @@
+---
+title: "System"
+description: "Inspect the running game."
+---
+
+## sys.info
+
+Godot version, OS, build type, renderer and GPU. Paste it into bug reports.
+
+## perf
+
+`perf` shows a summary. `perf <monitor>` returns one value: `fps`, `memory`, `objects`, `resources`, `nodes` or `draw_calls`.
+
+```text
+perf fps
+```
+
+## tree
+
+`tree [path] [depth]` prints nodes and their classes. Paths are relative to the current scene; `.` is the scene itself and `/root` the whole tree.
+
+```text
+tree                  # current scene, 3 levels
+tree Enemies 1        # one level under Enemies
+tree /root 2
+```
+
+Depth is 0 to 32 and output stops after 500 lines.
+
+## orphans
+
+Lists nodes that are not in the tree, a common sign of leaks.
+
+<TornCallout variant="note" title="DEBUG ONLY">
+  `orphans` fails in release builds.
+</TornCallout>

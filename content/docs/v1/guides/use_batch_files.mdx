@@ -11,5 +11,7 @@ description: "Run text files of commands."
 - Exports: only `.txt` files are copied, **next to the executable** (not into the PCK). Ship that folder with your build. Do not rely on this on Web/Android (untested).
 - Paths outside the batch folder (`..` and absolute paths included) are refused. Files registered as aliases by game code are trusted.
 
-> **Warning:** turning on `batch_allow_outside_root` lets anyone with console access run any readable file as a script, also in release builds that include the console.
-> Symlinks are not resolved: a link inside the folder can point outside it.
+<TornCallout variant="error" title="OUTSIDE ROOT ACCESS">
+  turning on `batch_allow_outside_root` lets anyone with console access run any readable file as a script, also in release builds that include the console.
+  Symlinks are not resolved: a link inside the folder can point outside it.
+</TornCallout>

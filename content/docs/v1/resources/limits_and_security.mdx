@@ -1,0 +1,38 @@
+---
+title: "Limits and security"
+description: "What is capped, and what to protect."
+---
+
+## Configurable limits
+
+Project settings under `addons/DCKit/`.
+
+| Setting | Default | Range |
+|---|---|---|
+| `execution/max_depth` | 16 | 1 to 32 |
+| `execution/max_argument_depth` | 32 | 1 to 128 |
+| `execution/max_input_length` | 4096 | 256 to 1,048,576 |
+| `commands/max_param_slots` | 32 | 1 to 256 |
+| `cmd_history/limit` | 100 | 20 to 400 |
+| `logging/max_session_files` | 5 | 0 or more |
+
+## Fixed limits
+
+| What | Limit |
+|---|---|
+| `repeat` / `while` | 1,000 / 10,000 |
+| `tree` | depth 32, 500 lines |
+| Log file | 8 MB per session |
+| Suggestions shown | 100 |
+| Hint nesting | 16 |
+
+## Security
+
+<TornCallout variant="error" title="NOT A SANDBOX">
+  Commands, completion callables and type builders run your code with full rights. Anyone who can open the console can run them.
+</TornCallout>
+
+- Logging is on by default and records commands as typed, including secrets. Turn off `logging/enabled` if that matters.
+- Command history (off by default) also stores lines as typed.
+- Never build a command line from untrusted text.
+- Before shipping the console, read [Release exports](../guides/release_exports.mdx).

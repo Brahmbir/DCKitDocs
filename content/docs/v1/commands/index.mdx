@@ -1,0 +1,27 @@
+---
+title: "Built-in commands"
+description: "Find the command you need."
+---
+
+Type `list_cmd` in the console to see every command, or `help math.clamp` for one command's parameters. `<x>` is required, `[x]` optional, `...` repeatable.
+
+| I want to | Use |
+|---|---|
+| Remember a value | [Variables](./variables_module.mdx): `var.*` |
+| Branch, loop, compare, handle errors | [Logic](./logic_module.mdx): `if` `while` `try` `cmp.*` |
+| Calculate | [Math](./math_module.mdx): `math.*` |
+| Work with text | [String](./string_module.mdx): `str.*` |
+| Print, delay, time or stop | [Utility](./utility_module.mdx): `echo` `wait` `time` `abort` `type_of` |
+| Replay a test from a file | [Batch](./batch_module.mdx): `bat` |
+| Get help, clear the log, profile | [Diagnostics](./diagnostics_module.mdx): `help` `list_cmd` `clear` `profile` |
+| Inspect the running game | [System](./system_module.mdx): `sys.info` `perf` `tree` `orphans` |
+
+## Combining commands
+
+Wrap a command in parentheses to use its result as an argument.
+
+```text
+var.set hp 40
+if (cmp.lt $hp 50) (echo "low health") (echo ok)
+echo (math.add $hp 10)
+```
