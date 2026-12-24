@@ -1,0 +1,33 @@
+---
+title: "Introduction"
+description: "What DCKit is for and what it adds to your project."
+---
+
+Enabling the plugin adds one autoload, `DCKit`. It is the public entry point for registering commands, running them, showing the console and reading variables.
+
+## Typical uses
+
+- **Test gameplay:** heal, teleport, spawn, skip levels.
+- **Tune values** while the game runs.
+- **Inspect** the scene tree and performance.
+- **Replay QA steps** from text files with `bat`.
+
+## What it is not
+
+<TornCallout variant="warning" title="NOT A SANDBOX">
+  Commands run your code with full rights. Think about who can open the console before shipping it.
+</TornCallout>
+
+<TornCallout variant="note" title="NOT AN EXPRESSION LANGUAGE">
+  There are no `+ - * /` operators. Use the [math commands](../commands/math_module.md).
+</TornCallout>
+
+## Two ways to write a command
+
+| | Plain function | Handler with context |
+|---|---|---|
+| Register with | `register_method` | `register_definition` or a module |
+| Arguments validated by | DCKit, from the signature | your code |
+| Use it for | most commands | custom evaluation or full control |
+
+More in [Concepts](../concepts/index.md).

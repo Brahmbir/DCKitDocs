@@ -1,0 +1,55 @@
+---
+title: "Installation"
+description: "Install and enable the addon."
+---
+
+Requires **Godot 4.5 or newer**.
+
+## Get the addon
+
+```bash tab="Copy"
+# Download https://github.com/Brahmbir/DCKit and copy its contents to:
+#   res://addons/dckit/
+```
+
+```bash tab="Git submodule"
+git submodule add https://github.com/Brahmbir/DCKit addons/dckit
+# when cloning your project later:
+git clone --recurse-submodules <your-repo>
+```
+
+<Files root="res://addons/dckit/">
+  <File name="plugin.cfg" note="Must sit directly in this folder" accent />
+  <File name="plugin.gd" note="Editor plugin" />
+  <File name="dckit_autoload.gd" note="The DCKit singleton" />
+</Files>
+
+## Enable it
+
+<Steps>
+  <Step title="Open the plugin list">
+    **Project → Project Settings → Plugins**.
+  </Step>
+  <Step title="Enable DCKit">
+    The `DCKit` autoload is added, and settings appear under `addons/DCKit/*`.
+  </Step>
+  <Step title="Check it works">
+    Call `DCKit.show_console()` from a script, run the project and type `help`.
+  </Step>
+</Steps>
+
+## Before you go on
+
+<TornCallout variant="note" title="NO TOGGLE KEY">
+  No key is bound by default. Bind one yourself, as in the [Quick start](./quick_start.mdx).
+</TornCallout>
+
+<TornCallout variant="info" title="RELEASE EXPORTS">
+  The console is removed from release exports by default. See [Release exports](../guides/release_exports.md).
+</TornCallout>
+
+<TornCallout variant="warning" title="DISABLING THE PLUGIN">
+  Disabling it removes the autoload, so scripts that use `DCKit` stop compiling.
+</TornCallout>
+
+If nothing appears, see [Troubleshooting](../resources/troubleshooting_faq.md).
