@@ -267,7 +267,7 @@ function SidebarContent({
           <div
             data-sidebar-panel=""
             className={cn(
-              "fixed flex top-[calc(--spacing(4)+var(--fd-docs-row-3))] inset-s-4 shadow-lg transition-opacity rounded-sm p-0.5 border-2 border-light-on-surface dark:border-dark-outline-variant bg-fd-muted text-fd-muted-foreground z-10",
+              "bg-light-surface-container-lowest dark:bg-fd-muted! fixed flex top-[calc(--spacing(4)+var(--fd-docs-row-3))] inset-s-4 shadow-lg transition-opacity rounded-sm p-0.5 border-2 border-light-on-surface dark:border-dark-outline-variant text-fd-muted-foreground z-10",
               (!collapsed || hovered) && "pointer-events-none opacity-0",
             )}
             inert={!collapsed || hovered}

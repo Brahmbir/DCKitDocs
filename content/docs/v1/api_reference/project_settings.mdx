@@ -1,0 +1,52 @@
+---
+title: "Project settings"
+description: "Options under addons/DCKit in Project Settings."
+---
+
+Find these in **Project → Project Settings** under `addons/DCKit`. Most are read at startup, so restart the game after changing one.
+
+## Console and display
+
+| Setting | Default |
+|---|---|
+| `console_mode` | dock |
+| `window_edge` | bottom |
+| `default_canvas_layer` | max |
+| `scale/default_font_scale`, `default_space_scale`, `default_logger_font_scale` | 1.0 (0.5–3) |
+| `feedback/info_panel`, `feedback/error_panel` | true |
+| `feedback/signature_help_depth` | 3 |
+
+## Execution limits and syntax
+
+| Setting | Default | Range |
+|---|---|---|
+| `execution/max_depth` | 16 | 1–32 |
+| `execution/max_argument_depth` | 32 | 1–128 |
+| `execution/max_input_length` | 4096 | 256–1048576 |
+| `commands/max_param_slots` | 32 | 1–256 |
+| `syntax/template_quote` | None | |
+
+## Release, batch and modules
+
+| Setting | Default |
+|---|---|
+| `export/enable_in_release` | false |
+| `batch_directory` | res://batch_file |
+| `batch_allow_outside_root` | false |
+| `modules/utility`, `logic`, `math`, `string`, `batch`, `system` | true |
+
+## Logs and history
+
+| Setting | Default |
+|---|---|
+| `logging/enabled` | true |
+| `logging/directory` | user://DCKit/logs |
+| `logging/max_session_files` | 5 |
+| `logging/print_threshold` | Warn |
+| `cmd_history/enabled` | false |
+| `cmd_history/directory` | user://DCKit |
+| `cmd_history/limit` | 100 (20–400) |
+
+<TornCallout variant="warning" title="SECRETS IN LOGS">
+  Log files store commands as typed, including passwords or tokens. Disable `logging/enabled` if that matters.
+</TornCallout>

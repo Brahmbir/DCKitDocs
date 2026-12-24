@@ -1,0 +1,40 @@
+---
+title: "DCAnalysisResult"
+description: "Check a command line without running it."
+---
+
+`DCKit.analyze` is useful for validating input in your own UI.
+
+```gdscript
+var report := DCKit.analyze("player.heal (")
+if not report.ok():
+	for d in report.diagnostics:
+		print("%d: %s" % [d.position, d.message])
+```
+
+## Methods and properties
+
+| Member | Meaning |
+|---|---|
+| `ok() -> bool` | no errors |
+| `has_warnings() -> bool` | any warnings |
+| `diagnostics: Array` | up to 100 problems |
+| `scope` | analysis scope |
+| `tokens`, `ast` | internal; don't rely on them |
+| `static failed(message)` | a result with one error, e.g. console disabled |
+
+## Diagnostic
+
+<ParamTable
+  headers={["Field", "Type", "Default", "Meaning"]}
+  rows={[
+    { parameter: "message", type: "String", description: "What is wrong." },
+    { parameter: "hint", type: "String", description: "How to fix it." },
+    { parameter: "position", type: "int", description: "Start in the input." },
+    { parameter: "length", type: "int", defaultValue: "1", description: "Length of the range." },
+    { parameter: "severity", type: "Severity", defaultValue: "ERROR", description: "HINT, WARNING or ERROR." },
+    { parameter: "source", type: "Source", defaultValue: "LEXER", description: "LEXER, PARSER or SEMANTIC." },
+    { parameter: "related_pos", type: "int", defaultValue: "-1", description: "Second location, with related_len and related_message." },
+    { parameter: "fixes", type: "Array", description: "Quick fixes: title and edits (start, end, text)." },
+  ]}
+/>

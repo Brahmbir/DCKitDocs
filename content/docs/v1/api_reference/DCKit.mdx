@@ -1,0 +1,136 @@
+---
+title: "DCKit"
+description: "The autoload singleton: commands, variables, logging and the console."
+---
+
+## When the backend is absent
+
+No call crashes. Check `DCKit.has_backend()` if you need to know up front.
+
+| Kind of call | Result |
+|---|---|
+| Changes state | `false` |
+| Lookups | `null`, `""`, `[]`, `{}`, `-1`, or your default |
+| `run`, `analyze`, `get_var_result` | a failed result, never `null` |
+| Logging, `abort` | nothing |
+
+Debug builds log one warning per session. Silence it with `log_absent_backend_warnings = false`.
+
+## Register commands
+
+```gdscript
+func register_method(p_name: String, fn: Callable, description: String = "") -> bool
+func register_definition(def: DCDefinition) -> bool
+func unregister(p_name: String) -> bool
+func has_command(name: String) -> bool   # names and aliases
+func lock_command(p_name: String) -> bool   # blocks unregister
+func unlock_command(p_name: String) -> bool
+```
+
+Use `register_method` for a normal function: its signature is enforced. Use `register_definition` to control arguments yourself. See [Register a command](../guides/register_a_command.mdx).
+
+## Run and analyze
+
+```gdscript
+func run(raw_string: String) -> DCResult          # await
+func analyze(input: String, cursor_pos: int = -1) -> DCAnalysisResult
+func abort() -> void
+```
+
+```gdscript
+var result: DCResult = await DCKit.run("player.heal 25")
+if not result.success:
+	push_warning(result.full_message())
+```
+
+## Variables
+
+Await these calls.
+
+| Method | Returns | Use it to |
+|---|---|---|
+| `set_var(key, value)` | `bool` | store a value |
+| `get_var(key, default = null)` | `Variant` | read, with a fallback (a failed read warns once) |
+| `require_var(key)` | `Variant` | read a must-have; missing is an error and gives `null` |
+| `get_var_result(key)` | `DCResult` | find out why a read failed |
+| `has_var(key)` | `bool` | check existence |
+| `delete_var(key)` | `bool` | remove |
+| `get_var_keys()` | `Array` | list keys |
+
+```gdscript
+await DCKit.set_var("difficulty", 2)
+var level: int = await DCKit.get_var("difficulty", 1)
+```
+
+## Logging
+
+`log_info`, `log_warn`, `log_error` and `log_help` take `(msg: Variant, details: String = "")` and show text as typed. `log_rich(bbcode, details = "")` renders BBCode.
+
+```gdscript
+DCKit.log_rich("[b]Joined:[/b] " + DCResult.escape(player_name))
+```
+
+## Console UI
+
+| Method | Purpose |
+|---|---|
+| `show_console()`, `hide_console()`, `toggle_console()` | change visibility |
+| `is_console_open() -> bool` | current state |
+| `set_console_scene(scene: PackedScene) -> bool` | use your own console |
+| `reset_console_scene() -> bool` | restore the built-in one |
+| `get_ui_config() -> DCUIConfig` | live settings, applied immediately |
+
+```gdscript
+DCKit.console_visibility_changed.connect(
+	func(is_open: bool): get_tree().paused = is_open
+)
+```
+
+## Signals
+
+| Signal | Emitted when |
+|---|---|
+| `console_visibility_changed(is_open: bool)` | the console opens or closes |
+| `var_read_failed(key: String, message: String)` | a `get_var` read fails |
+
+## Types and modules
+
+| Method | Returns |
+|---|---|
+| `register_type(type: DCType)` | `bool`; refused on any name or alias clash |
+| `unregister_type(name)` | `bool`; custom types only |
+| `get_type(name)` | `DCType` |
+| `get_type_names()` | `PackedStringArray` |
+| `register_module(module: DCModule)` | `bool` |
+| `unregister_module(id)` | `bool` |
+| `get_module(id)` | `DCModule` |
+| `get_module_ids()` | `Array` |
+
+## Parameters
+
+These edit the help and completion of a registered command. `command` is its name; `param` is a [`DCDefinition.Param`](./DCDefinition.mdx#param).
+
+| Method | Notes |
+|---|---|
+| `set_param(command, index, param)` | replaces; creates a missing slot |
+| `set_param_list(command, params)` | positional; `null` entries are skipped |
+| `add_param(command, param)` | appends |
+| `insert_param(command, index, param)` | inserts |
+| `remove_param(command, index)` | removes |
+| `get_param(command, index)` | live param or `null` |
+| `get_params(command)` | new array of live params |
+| `get_param_count(command)` | `-1` if unknown |
+| `is_fixed_arity(command)` | `true` for `register_method` commands |
+| `get_rules(command, index)` | copy of enforced rules, else `{}` |
+
+Fixed-arity commands can update params, but not add or remove them.
+
+## Aliases
+
+```gdscript
+func get_aliases(command: String) -> PackedStringArray
+func set_aliases(command: String, aliases: PackedStringArray) -> bool
+func add_alias(command: String, alias: String) -> bool
+func remove_alias(alias: String) -> bool
+func clear_aliases(command: String) -> bool
+```

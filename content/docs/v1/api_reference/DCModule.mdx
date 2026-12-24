@@ -1,0 +1,47 @@
+---
+title: "DCModule"
+description: "Base class for a group of related commands."
+---
+
+Use a module when several commands share setup or need services. Override only what you need.
+
+```gdscript
+extends DCModule
+
+var _logger: Object
+
+func get_module_id() -> String:
+	return "cheats"
+
+func get_required_services() -> int:
+	return Need.LOGGER
+
+func initialize(services: Services) -> void:
+	_logger = services.logger
+
+func get_command_definitions() -> Array[DCDefinition]:
+	return [DCDefinition.new("cheat.god", _god, "God mode.")]
+
+func _god(_ctx: DCContext) -> DCResult:
+	return DCResult.say("God mode on.")
+```
+
+Save it as a script, then register an instance:
+
+```gdscript
+DCKit.register_module(preload("res://cheats_module.gd").new())
+```
+
+## Methods, in call order
+
+| Method | Purpose |
+|---|---|
+| `get_module_id() -> String` | unique id |
+| `get_required_services() -> int` | `Need` flags; default none |
+| `initialize(services: Services)` | once, before definitions are read |
+| `get_command_definitions() -> Array[DCDefinition]` | the commands |
+| `shutdown()` | on unregister |
+
+## Services
+
+`services.variables`, `logger`, `profiler` and `registry`. Only the ones you request are set, so combine flags with `|`: `Need.LOGGER | Need.VARIABLES`.

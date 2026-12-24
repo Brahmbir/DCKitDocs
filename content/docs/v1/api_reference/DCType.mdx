@@ -1,0 +1,50 @@
+---
+title: "DCType"
+description: "Add your own constructor, such as Meters(5)."
+---
+
+<Steps>
+  <Step title="Create it">
+    `DCType.new(name, description = "", aliases = [])`
+  </Step>
+  <Step title="Set the return type">
+    Call `returns()` with a `TYPE_*` value. Required.
+  </Step>
+  <Step title="Add a calling form">
+    Use `signature()` or `use_handler()`. Required.
+  </Step>
+  <Step title="Register">
+    `DCKit.register_type(type)` seals it.
+  </Step>
+</Steps>
+
+```gdscript
+var meters := DCType.new("Meters", "Distance in meters.", ["m"])
+meters.returns(TYPE_FLOAT)
+meters.signature("From a number", [DCType.Part.number("amount")], func(a): return a)
+if not DCKit.register_type(meters):
+	push_warning(meters.validate())
+```
+
+Now `Meters(5)` and `m(5)` work in commands.
+
+## Methods
+
+| Method | Purpose |
+|---|---|
+| `returns(type)` | Variant type produced |
+| `signature(desc, parts, build)` | one form; `build` gets one value per part |
+| `variadic_signature(desc, parts, build)` | last part repeats; `build` gets one `Array` |
+| `use_handler(callable)` | full control; overrides signatures |
+| `constant(name, value)` | named constant; needs a `DCType.Part.constant()` form |
+| `constants_from(dictionary)` | several constants |
+| `canonical(decompose, when = Callable())` | writes a value back as source |
+| `validate() -> String` | first problem, or `""` |
+| `is_sealed() -> bool` | registered and read-only |
+| `seal()`, `unseal()` | called by the registry |
+
+Parts: `number`, `integer`, `of`, `constant`, `custom`.
+
+## Properties
+
+`name`, `description`, `aliases`, `signatures`, `handler`, `return_type`, `constants`, `is_builtin`, `canonical_fn`, `canonical_when`.

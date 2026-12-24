@@ -1,0 +1,46 @@
+---
+title: "DCContext"
+description: "What a handler receives: arguments, cancellation and nested runs."
+---
+
+Arguments are **lazy**: nothing is evaluated until you ask. That is how commands like `if` or `loop` skip or repeat input.
+
+## Read arguments
+
+```gdscript
+func arg_count() -> int                                   # no await
+func arg(n: int, should_cache: bool = true) -> DCResult   # await
+func all_args() -> Array                                  # await, one DCResult each
+func arg_ast_node(n: int) -> Variant                      # unevaluated, opaque
+```
+
+`arg` never returns `null`; an index out of range is a failed result. Cached arguments run once, so pass `false` to re-evaluate in a loop.
+
+## Support the Stop button
+
+Long commands should check in, or Stop cannot interrupt them.
+
+```gdscript
+func _spawn_many(ctx: DCContext) -> DCResult:
+	for i in 10000:
+		if not await ctx.checkpoint():
+			return DCResult.fail("Stopped.")
+		_spawn()
+	return DCResult.say("Done.")
+```
+
+| Member | Behaviour |
+|---|---|
+| `checkpoint() -> bool` | yields when needed; `false` means stop |
+| `wait_for(exec_signal) -> bool` | waits for a signal; `false` if aborted first |
+| `is_aborted() -> bool` | current state |
+| `abort()` | stops this command and its children |
+| `signal aborted` | emitted once, on the first abort of the root context |
+
+## Nested runs and variables
+
+| Member | Behaviour |
+|---|---|
+| `run_nested(raw: String) -> Array` | runs a line; one `DCResult` per command |
+| `resolve_var(key, fallback = null) -> DCResult` | resolves like `$name`; with a fallback node, like `${key:fallback}` |
+| `breadcrumb: String` | call path for logs, e.g. `player.warp > math.add` |

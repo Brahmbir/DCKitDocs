@@ -1,0 +1,49 @@
+---
+title: "DCResult"
+description: "What a command returns: success, data and console text."
+---
+
+## Pick a constructor
+
+| Call | Succeeds | Script value | Console shows |
+|---|---|---|---|
+| `DCResult.ok(42)` | yes | `42` | `42` |
+| `DCResult.ok(42, "Answer: 42")` | yes | `42` | the message |
+| `DCResult.say("Saved.")` | yes | none | the text |
+| `DCResult.fail("No such file")` | no | `null` | the error |
+
+```gdscript
+func _load(ctx: DCContext) -> DCResult:
+	var arg := await ctx.arg(0)
+	if not arg.success:
+		return arg # pass the error up
+	if not FileAccess.file_exists(arg.value_text()):
+		return DCResult.fail("No such file")
+	return DCResult.say("Found.")
+```
+
+## Formatting
+
+Messages show as typed. Chain `.rich()` for BBCode, and escape anything a user typed.
+
+```gdscript
+return DCResult.say("[b]%s[/b] joined" % DCResult.escape(player_name)).rich()
+```
+
+## Properties
+
+<FieldGroup title="DCResult" subtitle="RefCounted">
+  <Field name="success" type="bool">Whether the command worked.</Field>
+  <Field name="value" type="Variant">Data for scripts and variables. `null` on failure and after `say`.</Field>
+  <Field name="message" type="String">Display text, or the error.</Field>
+</FieldGroup>
+
+## Reading methods
+
+| Method | Returns |
+|---|---|
+| `has_value()` | `false` only for `say` results |
+| `value_text()` | value as text; `""` for `null` |
+| `full_message()` | message, prefixed with the failing command |
+| `display_text()` | exactly what the console and log show |
+| `is_literal()` | `true` for a bare word kept as a string |

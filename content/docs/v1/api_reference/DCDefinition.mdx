@@ -1,0 +1,50 @@
+---
+title: "DCDefinition"
+description: "Describes a command you handle yourself."
+---
+
+```gdscript
+DCDefinition.new(name, handler, description = "", params = [], locked = false)
+```
+
+The handler is `func(ctx: DCContext) -> DCResult`. It must validate its own arguments: params only drive help and completion.
+
+```gdscript
+var def := DCDefinition.new("player.speed", _speed, "Sets movement mode.", [
+	DCDefinition.Param.new("mode", ["walk", "run"]).describe("Movement mode.")
+])
+DCKit.register_definition(def.alias("speed"))
+```
+
+## Builder methods
+
+Each returns the definition, so you can chain them.
+
+| Method | Effect |
+|---|---|
+| `alias(name)` | adds an alias |
+| `alias_many(names)` | adds several, skipping duplicates |
+| `unalias(name)` | removes one |
+| `clear_aliases()` | removes all |
+| `deprecate(message = "")` | warns users |
+| `as_utility()` | logs only failures |
+
+## Properties
+
+`name`, `description` (BBCode), `handler`, `params`, `locked`, `aliases`, `deprecated`, `deprecated_message`, `is_fixed_arity`, `log_mode`.
+
+<TornCallout variant="note" title="AFTER REGISTERING">
+  Change a registered command through [DCKit](./DCKit.mdx#parameters) methods, not by editing the definition.
+</TornCallout>
+
+## Param
+
+`DCDefinition.Param.new(name, hint = null)`
+
+| Member | Purpose |
+|---|---|
+| `describe(text)` | help text |
+| `completions(source)` | suggestions: an `Array` or `Callable` |
+| `rest()` | marks it repeatable |
+| `read_hint()` | normalized hint |
+| `name`, `description`, `hint`, `is_rest` | fields |

@@ -1,7 +1,18 @@
 ---
 title: "Constructors"
-description: "Built-in types you can write in commands."
+description: "Built-in types you can write as command arguments."
 ---
+
+Write a type like a function call, anywhere a command takes a value:
+
+```text
+player.warp Vector3(0, 5, 0)
+player.warp Vector3(UP)
+```
+
+Short names in brackets work too, e.g. `vec3(1, 2, 3)`. Constants go inside the brackets. To add your own type, see [DCType](./DCType.mdx).
+
+## All types
 
 | Type | Forms | Constants |
 |---|---|---|

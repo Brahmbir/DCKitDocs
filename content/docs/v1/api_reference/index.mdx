@@ -1,0 +1,35 @@
+---
+title: "API Reference"
+description: "Which class to use, and when."
+---
+
+Most games only need the `DCKit` singleton and `DCResult`. Reach for the rest as your commands grow.
+
+| I want to… | Use |
+|---|---|
+| Register, run or remove commands | [DCKit](./DCKit.mdx) |
+| Return success, data or an error | [DCResult](./DCResult.mdx) |
+| Read arguments, support Stop | [DCContext](./DCContext.mdx) |
+| Set aliases, params, deprecation | [DCDefinition](./DCDefinition.mdx) |
+| Group commands that share services | [DCModule](./DCModule.mdx) |
+| Add a constructor such as `Meters(5)` | [DCType](./DCType.mdx) |
+| Check input without running it | [DCAnalysisResult](./DCAnalysisResult.mdx) |
+
+Lookup tables: [Constructors](./constructors.mdx) and [Project settings](./project_settings.mdx).
+
+## Smallest example
+
+```gdscript
+func _ready() -> void:
+	DCKit.register_method("player.heal", _heal, "Restores health.")
+
+func _heal(amount: int = 10) -> String:
+	return "Healed %d." % amount
+
+func _exit_tree() -> void:
+	DCKit.unregister("player.heal")
+```
+
+<TornCallout variant="warning" title="CHECK THE BACKEND">
+  The console can be disabled or stripped from release exports. Calls then fail quietly; see [when the backend is absent](./DCKit.mdx#when-the-backend-is-absent).
+</TornCallout>
