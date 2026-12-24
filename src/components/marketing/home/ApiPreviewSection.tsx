@@ -1,7 +1,7 @@
 "use client";
 
 import { TapedSurface } from "@/components/marketing/shared/TornPaper";
-import { CodeBlock } from "@/components/mdx-components/CodeBlock";
+import { DocsCode } from "@/components/mdx-components/DocsCode";
 import { cn } from "@/lib/cn";
 
 export interface ApiPreviewSectionProps {
@@ -62,12 +62,11 @@ export function ApiPreviewSection({
       </div>
 
       <div className="col-span-12 lg:col-span-7 min-w-0">
-        <CodeBlock
+        <DocsCode
           title="camera_rig"
-          className={codeClassName}
-          variants={[
-            { lang: "gdscript", label: "GDScript", code: gdscriptCode },
-          ]}
+          lang="gdscript"
+          code={gdscriptCode}
+          className={cn("my-0", codeClassName)}
         />
       </div>
     </section>
