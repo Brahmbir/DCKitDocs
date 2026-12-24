@@ -1,9 +1,4 @@
 {
   "title": "Getting Started",
-  "pages": [
-    "introduction",
-    "installation",
-    "quick_start",
-    "live_demo"
-  ]
+  "pages": ["introduction", "installation", "quick_start", "live_demo"]
 }

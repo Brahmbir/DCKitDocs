@@ -9,26 +9,23 @@ description: "How a line of text becomes a result."
   <Step title="Lex, parse, analyze">
     Also runs while you type, which drives highlighting and errors.
   </Step>
-  <Step title="Execute">
-    The executor runs the analyzed line.
-  </Step>
-  <Step title="Result">
-    You get back a `DCResult`.
-  </Step>
+  <Step title="Execute">The executor runs the analyzed line.</Step>
+  <Step title="Result">You get back a `DCResult`.</Step>
 </Steps>
 
 ## Two kinds of command
 
-| | Plain | Manual |
-|---|---|---|
-| Registered with | `register_method` | `register_definition` or a module |
-| Who validates | DCKit, from the signature | your handler |
-| Parameter hints | help only | help only |
+|                 | Plain                     | Manual                            |
+| --------------- | ------------------------- | --------------------------------- |
+| Registered with | `register_method`         | `register_definition` or a module |
+| Who validates   | DCKit, from the signature | your handler                      |
+| Parameter hints | help only                 | help only                         |
 
 ## Lazy arguments
 
 <TornCallout variant="info" title="EVALUATED ON DEMAND">
-  A manual handler gets nothing evaluated until it calls `ctx.arg(n)`. This is how `if`, `while` and `try` decide what to run.
+  A manual handler gets nothing evaluated until it calls `ctx.arg(n)`. This is
+  how `if`, `while` and `try` decide what to run.
 </TornCallout>
 
 ## Results
@@ -38,9 +35,15 @@ description: "How a line of text becomes a result."
 ## Variables
 
 <FieldGroup title="Variable kinds">
-  <Field name="Static" type="var.set">Stored as is.</Field>
-  <Field name="Deferred" type="var.setd">The expression runs on every read.</Field>
-  <Field name="Live" type="set_var">Backed by a `Callable` from GDScript.</Field>
+  <Field name="Static" type="var.set">
+    Stored as is.
+  </Field>
+  <Field name="Deferred" type="var.setd">
+    The expression runs on every read.
+  </Field>
+  <Field name="Live" type="set_var">
+    Backed by a `Callable` from GDScript.
+  </Field>
 </FieldGroup>
 
 ## Truthiness

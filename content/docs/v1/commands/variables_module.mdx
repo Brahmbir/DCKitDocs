@@ -11,15 +11,15 @@ var.set spawn Vector3(0, 2, 0)
 
 Values keep their type, so `spawn` stays a `Vector3`. Names must start with a letter or underscore.
 
-| Command | What it does |
-|---|---|
-| `var.set <name> <value>` | Store a value, resolved now |
+| Command                        | What it does                                |
+| ------------------------------ | ------------------------------------------- |
+| `var.set <name> <value>`       | Store a value, resolved now                 |
 | `var.setd <name> <expression>` | Store an expression that runs on every read |
-| `var.get <name> [default]` | Read a variable |
-| `var.exists <name>` | `true` or `false` |
-| `var.list [prefix]` | Names, optionally filtered by prefix |
-| `var.delete <name>` | Delete; fails if missing |
-| `var.try_delete <name>` | Delete; fine if missing |
+| `var.get <name> [default]`     | Read a variable                             |
+| `var.exists <name>`            | `true` or `false`                           |
+| `var.list [prefix]`            | Names, optionally filtered by prefix        |
+| `var.delete <name>`            | Delete; fails if missing                    |
+| `var.try_delete <name>`        | Delete; fine if missing                     |
 
 ## Stored once or on every read
 

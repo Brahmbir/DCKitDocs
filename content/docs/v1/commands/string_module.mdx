@@ -5,17 +5,17 @@ description: "Inspect and transform text."
 
 Quote text that contains spaces.
 
-| Command | Example | Result |
-|---|---|---|
-| `str.len` | `str.len hello` | 5 |
-| `str.trim` | `str.trim "  hi  "` | `hi` |
-| `str.lower` / `str.upper` | `str.upper abc` | `ABC` |
-| `str.contains` | `str.contains player_2 _` | `true` |
-| `str.starts_with` / `str.ends_with` | `str.ends_with save.dat .dat` | `true` |
-| `str.replace <text> <search> <new>` | `str.replace a-b-c - +` | `a+b+c` |
-| `str.split <text> <delimiter> [allow_empty]` | `str.split "a,,b" ","` | `a`, `b` |
-| `str.join <delimiter> <value>...` | `str.join / a b c` | `a/b/c` |
-| `str.slice <text> <start> [length]` | `str.slice abcdef 2 3` | `cde` |
+| Command                                      | Example                       | Result   |
+| -------------------------------------------- | ----------------------------- | -------- |
+| `str.len`                                    | `str.len hello`               | 5        |
+| `str.trim`                                   | `str.trim "  hi  "`           | `hi`     |
+| `str.lower` / `str.upper`                    | `str.upper abc`               | `ABC`    |
+| `str.contains`                               | `str.contains player_2 _`     | `true`   |
+| `str.starts_with` / `str.ends_with`          | `str.ends_with save.dat .dat` | `true`   |
+| `str.replace <text> <search> <new>`          | `str.replace a-b-c - +`       | `a+b+c`  |
+| `str.split <text> <delimiter> [allow_empty]` | `str.split "a,,b" ","`        | `a`, `b` |
+| `str.join <delimiter> <value>...`            | `str.join / a b c`            | `a/b/c`  |
+| `str.slice <text> <start> [length]`          | `str.slice abcdef 2 3`        | `cde`    |
 
 `str.split` drops empty entries unless the third argument is `true`. `str.slice` counts from 0 and rejects negative numbers.
 

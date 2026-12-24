@@ -7,15 +7,10 @@ Use `bat` to replay a test setup instead of typing it again.
 
 <Steps>
   <Step title="Create the file">
-    ```text title="res://batch_file/boss.txt"
-    # set up the boss fight
-    var.set hp 100
-    echo "ready"
-    ```
+    ```text title="res://batch_file/boss.txt" # set up the boss fight var.set hp
+    100 echo "ready" ```
   </Step>
-  <Step title="Run it">
-    Type `bat boss`. The `.txt` extension is optional.
-  </Step>
+  <Step title="Run it">Type `bat boss`. The `.txt` extension is optional.</Step>
 </Steps>
 
 - Empty lines and lines starting with `#` are skipped.
@@ -23,5 +18,6 @@ Use `bat` to replay a test setup instead of typing it again.
 - Scripts can call other scripts with `bat`.
 
 <TornCallout variant="warning" title="FOLDER RESTRICTION">
-  Only scripts inside the batch folder run unless `batch_allow_outside_root` is on. See [Batch files](../guides/use_batch_files.mdx) for exports and safety.
+  Only scripts inside the batch folder run unless `batch_allow_outside_root` is
+  on. See [Batch files](../guides/use_batch_files.mdx) for exports and safety.
 </TornCallout>

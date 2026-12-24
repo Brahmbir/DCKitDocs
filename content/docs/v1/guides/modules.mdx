@@ -13,10 +13,10 @@ func get_command_definitions() -> Array[DCDefinition]:
 func _god(_ctx: DCContext) -> DCResult: return DCResult.say("on")
 func shutdown() -> void: pass
 ```
+
 `DCKit.register_module(m)`, `unregister_module(id)`, `get_module(id)`, `get_module_ids()`.
-Services: VARIABLES, LOGGER, PROFILER, REGISTRY (only requested ones are set). 
+Services: VARIABLES, LOGGER, PROFILER, REGISTRY (only requested ones are set).
 
 <TornCallout variant="tip" title="UNIQUE IDS">
   Keep module ids unique.
 </TornCallout>
-

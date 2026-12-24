@@ -78,13 +78,10 @@ export const mdxElements = {
     `my-gutter-xl border-0 border-t-2 ${rule}`,
   ),
 
-  table: style(
-    defaultMdxComponents.table,
-    "font-body text-body-md  rounded-sm",
-  ),
+  table: style(defaultMdxComponents.table, "font-body text-body-md rounded-sm"),
   thead: style<ComponentProps<"thead">>(
     "thead",
-    "bg-light-surface-container-low dark:bg-dark-surface-container-low",
+    "bg-light-surface-container-low dark:bg-black/30",
   ),
   th: style<ComponentProps<"th">>(
     "th",
@@ -95,7 +92,6 @@ export const mdxElements = {
     `border px-gutter-md py-gutter-sm ${soft} ${ink}`,
   ),
 
-  // inline code only: code inside <pre> keeps the code-block styling
   code: style<ComponentProps<"code">>(
     "code",
     "not-in-[pre]:rounded-none not-in-[pre]:bg-light-surface-container not-in-[pre]:px-1.5 not-in-[pre]:py-0.5 not-in-[pre]:font-code not-in-[pre]:text-code-md not-in-[pre]:text-light-on-surface dark:not-in-[pre]:bg-dark-surface-container dark:not-in-[pre]:text-dark-on-surface",

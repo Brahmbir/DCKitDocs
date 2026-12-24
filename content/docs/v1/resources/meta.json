@@ -1,8 +1,4 @@
 {
   "title": "Resources",
-  "pages": [
-    "troubleshooting_faq",
-    "limits_and_security",
-    "keyboard"
-  ]
+  "pages": ["troubleshooting_faq", "limits_and_security", "keyboard"]
 }

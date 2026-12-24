@@ -10,21 +10,22 @@ math.div 7 2                    # 3.5
 math.clamp (math.mul $hp 2) 0 100
 ```
 
-| Command | Result |
-|---|---|
-| `math.add` `math.sub` `math.mul` `math.div` `<a> <b>...` | Applied left to right |
-| `math.mod <a> <b>` | Positive remainder: `math.mod -1 5` is 4 |
-| `math.min` / `math.max` `<n>...` | Smallest / largest |
-| `math.clamp <value> <min> <max>` | Value limited to the range |
-| `math.round` `math.floor` `math.ceil` `<value>` | Whole number |
-| `math.abs <value>` | Absolute value |
-| `math.sqrt <value>` | Decimal; negatives fail |
-| `math.pow <base> <exponent>` | Exact integer for whole inputs with exponent 0 or more |
+| Command                                                  | Result                                                 |
+| -------------------------------------------------------- | ------------------------------------------------------ |
+| `math.add` `math.sub` `math.mul` `math.div` `<a> <b>...` | Applied left to right                                  |
+| `math.mod <a> <b>`                                       | Positive remainder: `math.mod -1 5` is 4               |
+| `math.min` / `math.max` `<n>...`                         | Smallest / largest                                     |
+| `math.clamp <value> <min> <max>`                         | Value limited to the range                             |
+| `math.round` `math.floor` `math.ceil` `<value>`          | Whole number                                           |
+| `math.abs <value>`                                       | Absolute value                                         |
+| `math.sqrt <value>`                                      | Decimal; negatives fail                                |
+| `math.pow <base> <exponent>`                             | Exact integer for whole inputs with exponent 0 or more |
 
 ## Whole or decimal
 
 Whole-number inputs give whole results; any decimal input gives a decimal. Division stays whole only when exact.
 
 <TornCallout variant="warning" title="WHAT FAILS">
-  Division by zero, infinity or NaN results, and integer overflow. For very large values use a decimal such as `1e19`.
+  Division by zero, infinity or NaN results, and integer overflow. For very
+  large values use a decimal such as `1e19`.
 </TornCallout>
