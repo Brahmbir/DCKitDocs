@@ -1,5 +1,8 @@
 {
   "title": "Resources",
-  "root": false,
-  "pages": ["troubleshooting_faq", "WIP_Changelog"]
+  "pages": [
+    "troubleshooting_faq",
+    "limits_and_security",
+    "keyboard"
+  ]
 }

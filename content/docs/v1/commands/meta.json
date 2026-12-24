@@ -1,0 +1,14 @@
+{
+  "title": "Commands",
+  "pages": [
+    "index",
+    "variables_module",
+    "logic_module",
+    "math_module",
+    "string_module",
+    "utility_module",
+    "batch_module",
+    "diagnostics_module",
+    "system_module"
+  ]
+}

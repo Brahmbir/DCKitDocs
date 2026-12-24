@@ -1,6 +1,5 @@
 {
-  "title": "Api Reference",
-  "root": false,
+  "title": "API Reference",
   "pages": [
     "index",
     "DCKit",
@@ -8,7 +7,9 @@
     "DCResult",
     "DCContext",
     "DCModule",
+    "DCType",
     "DCAnalysisResult",
+    "constructors",
     "project_settings"
   ]
 }

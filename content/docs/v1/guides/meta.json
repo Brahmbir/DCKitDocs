@@ -1,4 +1,13 @@
 {
   "title": "Guides",
-  "root": false
+  "pages": [
+    "register_a_command",
+    "run_commands_from_code",
+    "react_to_console_visibility",
+    "use_batch_files",
+    "custom_types",
+    "modules",
+    "customize_ui",
+    "release_exports"
+  ]
 }
