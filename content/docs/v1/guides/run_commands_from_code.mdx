@@ -5,7 +5,8 @@ description: "Run, analyze and abort from GDScript."
 
 ```gdscript
 var r: DCResult = await DCKit.run("math.add 1 2")
-if not r.success: push_warning(r.full_message())
+if not r.success:
+  push_warning(r.full_message())
 ```
 
 - Returns the last command's result.
@@ -13,10 +14,21 @@ if not r.success: push_warning(r.full_message())
 - Inside a handler use `await ctx.run_nested(line)` (returns an Array of results), not `DCKit.run`.
 - `DCKit.abort()` stops the current run. `DCKit.analyze(text)` checks without running.
   <TornCallout variant="error" title="UNTRUSTED TEXT">
-    Never concatenate untrusted text (chat, network, save files) into a command
-    line: `;` starts a new command.
+    Never concatenate untrusted text (chat, network, save files) into a command line: `;` starts a
+    new command.
   </TornCallout>
 
 ## Long-running handlers
 
-Use `if not await ctx.checkpoint(): return DCResult.fail("aborted")` in loops, and `await ctx.wait_for(signal)` instead of a bare await. Otherwise Stop cannot interrupt.
+Make long-running handlers cooperative so they can respond to Stop requests.
+
+- **In loops:** Call `await ctx.checkpoint()` periodically.
+
+```gdscript
+if not await ctx.checkpoint():
+  return DCResult.fail("aborted")
+```
+
+- **When waiting for signals:** Use `await ctx.wait_for(signal)` instead of a bare `await`.
+
+Without these checks, Stop cannot interrupt the handler.

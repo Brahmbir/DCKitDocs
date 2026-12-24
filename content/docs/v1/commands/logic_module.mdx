@@ -14,8 +14,7 @@ if (cmp.gt $hp 0) (echo alive) (echo dead)
 False values are `null`, zero, empty text, `"false"`, `"no"` and `"off"`. Everything else is true.
 
 <TornCallout variant="warning" title="FAILED CONDITIONS">
-  If the condition itself fails, `if` returns that error and runs neither
-  branch.
+  If the condition itself fails, `if` returns that error and runs neither branch.
 </TornCallout>
 
 ## Loops
@@ -57,6 +56,5 @@ try (bat smoke) (echo "smoke test failed")
 | `cmp.empty <value>`                   | empty text (spaces do not count as empty)                 |
 
 <TornCallout variant="note" title="TEXT MATCHING">
-  `cmp.in` compares text, so `1` and `1.0` do not match. Use `cmp.eq` for
-  numbers.
+  `cmp.in` compares text, so `1` and `1.0` do not match. Use `cmp.eq` for numbers.
 </TornCallout>
