@@ -23,13 +23,13 @@ export type HeroProps = {
 };
 
 const defaults: Required<Omit<HeroProps, "className">> = {
-  version: "v1.0.0 // GODOT 4.5+",
-  platforms: "GDSCRIPT + C#",
+  version: "v1.0.0-rc.2 // GODOT 4.5+",
+  platforms: "GDSCRIPT",
   title: "DCKIT",
   tagline:
-    "The high-performance, extensible in-game developer console for Godot 4.",
-  statusLabel: "RELEASE 1.0.0 // MIT LICENSE",
-  statusText: "Copy \\dckit into \\addons · Enable in Project Settings",
+    "An extensible in-game developer console for Godot 4.",
+  statusLabel: "RELEASE CANDIDATE 2 // MIT LICENSE",
+  statusText: "Copy dckit/ into res://addons/ · Enable the plugin",
   features: [
     {
       title: "01. Drop-in setup",

@@ -15,12 +15,12 @@ const COLUMNS = [
   {
     eyebrow: "01 // WHY DCKIT EXISTS",
     heading: "Zero-friction debugging",
-    body: "Drops into your project as a self-contained add-on. Command pipeline, syntax-highlighted input, autocompletion, reactive variable binding, and batch scripting work out of the box.",
+    body: "Drops into your project as a self-contained add-on. Command pipeline, syntax-highlighted input, autocompletion, live variables, and batch scripting work out of the box.",
   },
   {
-    eyebrow: "02 // DUAL LANGUAGE",
-    heading: "GDScript & C# parity",
-    body: "Whether your project is pure GDScript or Godot .NET, DCKit provides strongly typed callback bindings, natural lambda delegates, and seamless cross-language variable sharing.",
+    eyebrow: "02 // TYPED COMMANDS",
+    heading: "Your functions, as commands",
+    body: "Register a named, typed GDScript function and its arguments are validated, converted and autocompleted. Use a context handler when you need full control.",
   },
   {
     eyebrow: "03 // OPEN SOURCE",
@@ -36,7 +36,7 @@ const SPECS = [
     value: latestVersion.label.toUpperCase(),
     accent: true,
   },
-  { label: "LANGUAGES", value: "GDScript & C#" },
+  { label: "LANGUAGES", value: "GDScript" },
   { label: "LICENSE", value: "MIT License" },
 ];
 

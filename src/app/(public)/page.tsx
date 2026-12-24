@@ -9,11 +9,9 @@ export default function HomePage() {
       <Hero className="max-w-6xl mx-auto pt-24 px-4" />
 
       <div className="max-w-6xl mx-auto grid gap-20 py-8 pt-18 pb-24">
-        {/* Todo: update the data when addon is stable */}
         <PillarCards className="mx-4" />
         <ApiPreviewSection
           className="mx-4"
-          csharpCode={csharpCode}
           gdscriptCode={gdscriptCode}
         />
 
@@ -23,94 +21,23 @@ export default function HomePage() {
   );
 }
 
-const gdscriptCode = `func _ready() -> void:
-    # Initialize and register custom free camera commands.
-	_register_commands()
+const gdscriptCode = `enum Mode { WALK, RUN }
 
-func _register_commands() -> void:
-	DCKit.register_def(
-		DCDefinition
-		.new(
-			"toggle_free_cam",
-			func(_ctx: DCContext) -> DCResult:
-				toggle_free_cam()
+func _ready() -> void:
+	DCKit.register_method("player.heal", heal, "Heals the player.")
+	DCKit.register_method("player.mode", set_mode, "Sets the movement mode.")
 
-				DCKit.hide_console()
-				return DCResult.ok("Free cam [b]%s[/b]." % ("on" if free_cam else "off")),
-			"Toggles the free-flying camera.",
-			[],
-		)
-		.alias("tfc")
-	)
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_pressed() and not event.is_echo() and event.keycode == KEY_QUOTELEFT:
+		DCKit.toggle_console()
 
-	DCKit.register_def(
-		DCDefinition
-		.new(
-			"set_free_cam",
-			func(ctx: DCContext) -> DCResult:
-				var enabled: bool = (await ctx.arg(0)).value.as_bool()
+func heal(amount: float = 10.0) -> String:
+	return "healed %s" % amount
 
-				if free_cam != enabled:
-					toggle_free_cam()
+func set_mode(mode: Mode) -> String:
+	return "mode %s" % Mode.keys()[mode]
 
-				return DCResult.ok("Free cam [b]%s[/b]." % ("on" if free_cam else "off")),
-			"Enables or disables the free-flying camera.",
-			[DCDefinition.Param.new("switch").describe("on or off")],
-		)
-		.alias("sfc")
-	)
-`;
-
-const csharpCode = `using Godot;
-
-public override void _Ready()
-{
-    // Initialize and register custom free camera commands.
-    RegisterCommands();
-}
-
-private void RegisterCommands()
-{
-    DCKit.RegisterDef(
-        new DCDefinition(
-            "toggle_free_cam",
-            (DCContext ctx) =>
-            {
-                ToggleFreeCam();
-                DCKit.HideConsole();
-
-                return DCResult.Ok(
-                    $"Free cam [b]{(freeCam ? "on" : "off")}[/b]."
-                );
-            },
-            "Toggles the free-flying camera.",
-            Array.Empty<DCDefinition.Param>()
-        ).Alias("tfc")
-    );
-
-    DCKit.RegisterDef(
-        new DCDefinition(
-            "set_free_cam",
-            async (DCContext ctx) =>
-            {
-                bool enabled = (await ctx.Arg(0)).Value.AsBool();
-
-                if (freeCam != enabled)
-                    ToggleFreeCam();
-
-                DCKit.HideConsole();
-
-                return DCResult.Ok(
-                    $"Free cam [b]{(freeCam ? "on" : "off")}[/b]."
-                );
-            },
-            "Enables or disables the free-flying camera.",
-            new[]
-            {
-                new DCDefinition.Param("switch")
-                    .Describe("on or off")
-            }
-        ).Alias("sfc")
-    );
-}
+func _exit_tree() -> void:
+	DCKit.unregister("player.heal")
+	DCKit.unregister("player.mode")
 `;

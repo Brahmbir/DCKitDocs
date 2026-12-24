@@ -49,7 +49,7 @@ const PILLARS: Pillar[] = [
     description: (
       <>
         Ergonomic, forgiving parser supporting positional arguments, fallbacks{" "}
-        <code className={code}>{'${name:"default_name"}'}</code>, constructors,
+        <code className={code}>{'${name:default}'}</code>, constructors,
         quoted strings, and inline comments (<code className={code}>#</code>).
       </>
     ),

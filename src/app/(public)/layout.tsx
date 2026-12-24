@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Explore DCKit, In-Game console for Godot with simple way to define custom command.",
+    "Explore DCKit, an in-game console for Godot with a simple way to define custom commands.",
 
   applicationName: "DCKit",
 

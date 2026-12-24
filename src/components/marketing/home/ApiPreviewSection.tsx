@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn";
 
 export interface ApiPreviewSectionProps {
   gdscriptCode?: string;
-  csharpCode?: string;
   className?: string;
   codeClassName?: string;
   tagLine?: string;
@@ -18,7 +17,6 @@ export interface ApiPreviewSectionProps {
 
 export function ApiPreviewSection({
   gdscriptCode = "",
-  csharpCode = "",
   className,
   codeClassName,
   tagLine = "ZERO-FRICTION INTEGRATION",
@@ -69,7 +67,6 @@ export function ApiPreviewSection({
           className={codeClassName}
           variants={[
             { lang: "gdscript", label: "GDScript", code: gdscriptCode },
-            { lang: "csharp", label: "C#", code: csharpCode },
           ]}
         />
       </div>

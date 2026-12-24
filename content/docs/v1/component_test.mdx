@@ -58,18 +58,25 @@ title: COMPONENT TEST
 
 ## Default fenced code
 
-```gdscript title="register.gd"
+```gdscript title="scr/register.gd"
 func _ready() -> void:
 	DCKit.register_def("hello")
 ```
 
-```py title="register.py"
+```py title="scr/file/register.py"
 func _ready() -> void:
 	DCKit.register_def("hello")
 ```
 
 ```bash
 pnpm add dckit
+```
+
+```text
+project/
+├── src/
+│   └── index.ts
+└── package.json
 ```
 
 Inline `DCKit.register_def()` uses the themed inline style.
