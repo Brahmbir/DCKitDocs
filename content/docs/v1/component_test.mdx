@@ -42,18 +42,12 @@ title: COMPONENT TEST
 
 <CodeBlock
   title="register.gd"
-  variants={[
-    {
-      lang: "gdscript",
-      label: "GDScript",
-      code: 'func _ready():\n\tDCKit.register_def("hello")',
-    },
-    {
-      lang: "csharp",
-      label: "C#",
-      code: 'public override void _Ready() => DCKitApi.RegisterDef("hello");',
-    },
-  ]}
+
+      lang= "gdscript"
+
+      code= "func _ready():
+        DCKit.register_def('hello')"
+
 />
 
 ## Default fenced code

@@ -4,7 +4,6 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import { mdxElements } from "./mdx-elements";
 
-// import { CodeEditor } from "@/components/ui/CodeEditor";
 import {
   Steps,
   Step,
@@ -27,6 +26,7 @@ import {
   DocsCodeTabsList,
   DocsCodeTabsTrigger,
   DocsCodeTab,
+  DocsCode,
 } from "@/components/mdx-components";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -40,6 +40,7 @@ export function getMDXComponents(components?: MDXComponents) {
     CodeBlockTabsList: DocsCodeTabsList,
     CodeBlockTabsTrigger: DocsCodeTabsTrigger,
     CodeBlockTab: DocsCodeTab,
+    CodeBlock: DocsCode,
     Callout,
     Accordions,
     Accordion,
