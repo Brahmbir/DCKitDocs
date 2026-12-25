@@ -1,0 +1,75 @@
+---
+title: "DCHint"
+description: "Say what a value is and what to suggest while typing."
+---
+
+A hint drives completion only. It **never refuses** a value, and ranges such as `min` / `max` are not supported.
+
+## Shorthands
+
+Anywhere a hint is expected, you can pass:
+
+| Pass | Meaning |
+|---|---|
+| `Array` or `PackedStringArray` | suggestions |
+| `Callable` | suggestions computed on demand |
+| `TYPE_*` | value type |
+| `Dictionary` | a full hint |
+
+A full hint allows four keys: `type`, `items`, `fields`, `completions`. Unknown keys are reported and ignored.
+
+## Builders
+
+Use builders for nested values.
+
+| Method | Builds |
+|---|---|
+| `DCHint.of(type, hint = PROPERTY_HINT_NONE, hint_string = "")` | a typed value; `PROPERTY_HINT_ENUM` offers its names |
+| `DCHint.array(item = null)` | an array of `item` |
+| `DCHint.dict(fields = {})` | a dictionary with known keys |
+| `.field(key, hint)` | adds one key |
+| `.open(value = null)` | allows any other key |
+| `.suggest(source)` | adds to the hint |
+| `.build()` | the hint as an independent `Dictionary` |
+
+```gdscript
+# spawn {type: "orc", tags: ["elite"]}
+var spec := DCHint.dict({
+	"type": DCHint.of(TYPE_STRING).suggest(["orc", "bat"]),
+	"tags": DCHint.array(TYPE_STRING),
+}).open()
+
+DCKit.set_param("spawn", 0, DCDefinition.Param.new("spec", spec))
+```
+
+## Labels that insert something else
+
+```gdscript
+var colors := {
+	"red": "#ff0000",
+	"name": { "insert_variant": "Big Boss", "quotes": true },
+}
+```
+
+The key is shown; the value is inserted. Leave `quotes` out to decide from the text.
+
+## Dynamic suggestions
+
+A callback returns an `Array` or `Dictionary`. It must **not** `await`.
+
+```gdscript
+func _item_names() -> Array:
+	return _inventory.keys()
+```
+
+Its result is cached per parameter slot and filtered as the player types. To recompute on every keystroke, return a second `Callable` that takes `(prefix, suffix)`; its order is kept as is.
+
+```gdscript
+func _search_files() -> Callable:
+	return func(prefix: String, _suffix: String) -> Array:
+		return _find_files(prefix)
+```
+
+## Limits
+
+Up to 10000 entries per `fields` or `completions`. Over-limit or over-nested parts are ignored and reported.

@@ -34,17 +34,9 @@ Each returns the definition, so you can chain them.
 `name`, `description` (BBCode), `handler`, `params`, `locked`, `aliases`, `deprecated`, `deprecated_message`, `is_fixed_arity`, `log_mode`.
 
 <TornCallout variant="note" title="AFTER REGISTERING">
-  Change a registered command through [DCKit](./DCKit.mdx#parameters) methods, not by editing the definition.
+  Change a registered command through [DCKit](../DCKit.mdx#parameters) methods, not by editing the definition.
 </TornCallout>
 
-## Param
+## Parameters
 
-`DCDefinition.Param.new(name, hint = null)`
-
-| Member | Purpose |
-|---|---|
-| `describe(text)` | help text |
-| `completions(source)` | suggestions: an `Array` or `Callable` |
-| `rest()` | marks it repeatable |
-| `read_hint()` | normalized hint |
-| `name`, `description`, `hint`, `is_rest` | fields |
+Each entry in `params` is a [Param](./Param.mdx), which can carry a [DCHint](./DCHint.mdx) for completion. A plain string works too and becomes the param's name.

@@ -1,0 +1,52 @@
+---
+title: "Param"
+description: "Describes one parameter for help and completion."
+---
+
+`DCDefinition.Param` feeds the info panel, signature help and suggestions.
+
+<TornCallout variant="warning" title="DESCRIBES, NEVER VALIDATES">
+  A param does not reject input. Check values in your handler, or use a typed function with `register_method`.
+</TornCallout>
+
+## Create one
+
+```gdscript
+DCDefinition.Param.new(name: String, hint: Variant = null)
+```
+
+```gdscript
+var def := DCDefinition.new("item.give", _give, "Gives an item.", [
+	DCDefinition.Param.new("item", ["sword", "bow"]).describe("Item id."),
+	DCDefinition.Param.new("count", TYPE_INT).describe("How many."),
+	DCDefinition.Param.new("tags", DCHint.array(TYPE_STRING)).rest(),
+])
+DCKit.register_definition(def)
+```
+
+## Members
+
+<FieldGroup title="DCDefinition.Param" subtitle="RefCounted">
+  <Field name="name" type="String">Label in the parameter list.</Field>
+  <Field name="description" type="String">Optional BBCode shown under the name.</Field>
+  <Field name="hint" type="Dictionary">What to offer. Assign any [hint shorthand](./DCHint.mdx#shorthands); it is normalized.</Field>
+  <Field name="is_rest" type="bool">The param takes all remaining arguments. Default `false`.</Field>
+</FieldGroup>
+
+## Methods
+
+| Method | Effect |
+|---|---|
+| `describe(text) -> Param` | sets `description` |
+| `completions(source) -> Param` | **merges** a shorthand into the existing hint |
+| `rest() -> Param` | sets `is_rest` |
+| `read_hint() -> Dictionary` | re-validated hint; shared, so don't modify it |
+
+## Change a registered command
+
+```gdscript
+var item := DCDefinition.Param.new("item", _item_names)
+DCKit.set_param("item.give", 0, item)
+```
+
+See [parameter methods](../DCKit.mdx#parameters). Commands from `register_method` can replace params but not add or remove them.
