@@ -3,7 +3,7 @@ title: "Variables"
 description: "Store values and reuse them in later commands."
 ---
 
-```text
+```dckit
 var.set speed 250
 echo $speed
 var.set spawn Vector3(0, 2, 0)
@@ -23,7 +23,7 @@ Values keep their type, so `spawn` stays a `Vector3`. Names must start with a le
 
 ## Stored once or on every read
 
-```text
+```dckit
 var.set  a 1
 var.set  fixed (math.add $a 1)
 var.setd live  (math.add $a 1)
@@ -35,7 +35,7 @@ echo $fixed $live   # 2 11
 
 `var.get name` returns `null` for a missing variable. With a default, it is also used when the value is `null` or empty text.
 
-```text
+```dckit
 var.get difficulty normal
 ```
 

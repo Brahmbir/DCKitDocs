@@ -7,7 +7,7 @@ description: "Print, pause, time and stop."
 
 Prints its arguments joined by spaces.
 
-```text
+```dckit
 echo "hp is" $hp
 ```
 
@@ -15,7 +15,7 @@ echo "hp is" $hp
 
 Pauses before the next command. Suffixes are `ms`, `s`, `m` and `h`; a bare number means seconds.
 
-```text
+```dckit
 echo ready; wait 500ms; echo go
 ```
 
@@ -23,7 +23,7 @@ echo ready; wait 500ms; echo go
 
 Runs one command, reports how long it took, and returns the milliseconds.
 
-```text
+```dckit
 time (bat smoke)
 ```
 
@@ -31,7 +31,7 @@ time (bat smoke)
 
 `abort [reason]` stops the current line or script and reports a failure.
 
-```text
+```dckit
 if (cmp.lt $hp 1) (abort "player is dead")
 ```
 
@@ -39,6 +39,6 @@ if (cmp.lt $hp 1) (abort "player is dead")
 
 `type_of <value>` prints the type name, useful when an argument is refused.
 
-```text
+```dckit
 type_of Vector2(1, 2)   # Vector2
 ```
